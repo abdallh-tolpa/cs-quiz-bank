@@ -4,133 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#f6ece0">
+<meta name="theme-color" content="#070c18">
+<meta name="color-scheme" content="dark">
 <title>بنك أسئلة CS</title>
 <style>
 *{box-sizing:border-box;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 html,body{margin:0;padding:0}
-html{background-color:#f6ece0}
+html{background-color:#070c18}
 body{
-  background-color:#f6ece0;
-  background-image:radial-gradient(circle at 12% 0%,#fdf6ec 0%,rgba(253,246,236,0) 55%),radial-gradient(circle at 92% 12%,#f3e3d2 0%,rgba(243,227,210,0) 60%),radial-gradient(circle at 50% 100%,#efe0cf 0%,rgba(239,224,207,0) 70%);
-  background-attachment:scroll;
-  color:#2c2622;
+  background-color:#070c18;
+  background-image:
+    radial-gradient(circle at 12% -8%,rgba(111,227,239,.10) 0%,rgba(111,227,239,0) 52%),
+    radial-gradient(circle at 94% 4%,rgba(167,139,250,.12) 0%,rgba(167,139,250,0) 56%),
+    radial-gradient(circle at 50% 106%,rgba(95,227,176,.07) 0%,rgba(95,227,176,0) 58%);
+  background-repeat:no-repeat;
+  color:#dbe6f5;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:16px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
 .wrap{max-width:640px;margin:0 auto;padding:20px 14px 44px}
-.kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a8674;font-weight:700}
-h1{font-size:27px;line-height:1.15;margin:6px 0 0;font-weight:800;letter-spacing:-.01em;color:#241f1b}
-h1.title-ar{direction:rtl;text-align:left;font-size:26px;line-height:1.4;letter-spacing:0;font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
-.credit{font-size:12.5px;color:#8d7a67;margin:7px 0 0;font-weight:600;letter-spacing:.02em}
-.credit b{color:#b8452f;font-weight:700}
-.sub-ar{direction:rtl;text-align:right;font-size:14px;color:#7a6a5a;margin:10px 0 0;line-height:1.9}
+
+.kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f93ad;font-weight:700}
+h1{font-size:27px;line-height:1.15;margin:6px 0 0;font-weight:800;letter-spacing:-.01em;color:#eaf2ff}
+h1.title-ar{direction:rtl;text-align:left;font-size:26px;line-height:1.45;letter-spacing:0;color:#f2f8ff;
+  text-shadow:0 0 20px rgba(111,227,239,.24),0 0 44px rgba(167,139,250,.16);
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.credit{font-size:12.5px;color:#93a6bf;margin:7px 0 0;font-weight:600;letter-spacing:.02em}
+.credit b{color:#7fe3c4;font-weight:700}
+.sub-ar{direction:rtl;text-align:right;font-size:14px;color:#a8bad2;margin:10px 0 0;line-height:1.9;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+
 .card{
-  background:rgba(255,255,255,.82);
-  border:1px solid rgba(255,255,255,.9);
+  position:relative;
+  background:linear-gradient(180deg,rgba(21,32,53,.94) 0%,rgba(12,19,34,.95) 100%);
+  border:1px solid rgba(126,168,214,.15);
   border-radius:18px;
-  box-shadow:0 10px 26px rgba(126,96,64,.10),0 1px 0 rgba(255,255,255,.7) inset;
+  box-shadow:0 18px 40px rgba(0,0,0,.40),0 1px 0 rgba(255,255,255,.05) inset;
   padding:16px 15px;
 }
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .card{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.card::before{
+  content:'';position:absolute;left:16px;right:16px;top:-1px;height:1px;
+  background:linear-gradient(90deg,rgba(111,227,239,0),rgba(111,227,239,.50),rgba(167,139,250,.50),rgba(111,227,239,0));
 }
-.tabs{display:flex;margin:18px 0 14px;padding:4px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:14px}
+.card.enterNext{animation:cardNext .34s cubic-bezier(.22,.61,.36,1) both}
+.card.enterBack{animation:cardBack .34s cubic-bezier(.22,.61,.36,1) both}
+.card.soft{animation:cardSoft .20s ease-out both}
+@keyframes cardNext{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes cardBack{from{opacity:0;transform:translate3d(0,-12px,0)}to{opacity:1;transform:none}}
+@keyframes cardSoft{from{opacity:.55}to{opacity:1}}
+
+.tabs{display:flex;margin:18px 0 14px;padding:4px;background:rgba(12,19,34,.92);
+  border:1px solid rgba(126,168,214,.15);border-radius:14px}
 .tab{
   -webkit-appearance:none;appearance:none;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:700;
-  color:#8a7663;padding:11px 6px;border-radius:11px;flex:1 1 0;cursor:pointer;min-height:44px;touch-action:manipulation;
+  color:#8ea3bd;padding:11px 6px;border-radius:11px;flex:1 1 0;cursor:pointer;min-height:44px;touch-action:manipulation;
+  transition:color .2s ease,background-color .2s ease;
 }
-.tab.on{background:#fff;color:#241f1b;box-shadow:0 2px 8px rgba(126,96,64,.12)}
+.tab.on{background:linear-gradient(180deg,rgba(111,227,239,.16),rgba(139,123,240,.18));color:#e6f6fb;
+  box-shadow:0 0 0 1px rgba(111,227,239,.30) inset,0 4px 16px rgba(111,227,239,.10)}
+
 .statusbar{position:-webkit-sticky;position:sticky;top:0;z-index:9;padding:8px 0 10px;margin:0 0 2px;
-  background:rgba(246,236,224,.93)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .statusbar{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-}
-.statusrow{display:flex;justify-content:space-between;font-size:12.5px;color:#8a7663;font-weight:700;letter-spacing:.02em;margin:0 2px 7px}
-.statusrow .score{color:#b8452f}
-.bar{height:7px;border-radius:6px;background:rgba(160,132,104,.20);overflow:hidden}
-.bar i{display:block;height:100%;width:0%;border-radius:6px;background:linear-gradient(90deg,#e0a068,#b8452f);transition:width .28s ease}
+  background:rgba(7,12,24,.92)}
+.statusrow{display:flex;justify-content:space-between;font-size:12.5px;color:#8ea3bd;font-weight:700;letter-spacing:.02em;margin:0 2px 7px}
+.statusrow .score{color:#7fe3c4}
+.bar{height:7px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:6px;
+  background:linear-gradient(90deg,#6fe3ef,#a78bfa 55%,#5fe3b0);
+  box-shadow:0 0 10px rgba(111,227,239,.35);
+  transition:width .55s cubic-bezier(.34,.9,.3,1)}
+
 .qhead{display:flex;align-items:flex-start}
+.qbody{flex:1 1 auto;min-width:0}
 .badge{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#b8452f;color:#fff;
-  font-size:12.5px;font-weight:800;text-align:center;line-height:34px;margin:0 10px 0 0;
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(111,227,239,.10);color:#8fe9f2;
+  border:1px solid rgba(111,227,239,.42);box-shadow:0 0 14px rgba(111,227,239,.12);
+  font-size:12.5px;font-weight:800;text-align:center;line-height:32px;margin:0 10px 0 0;
 }
-.badge.ghost{background:rgba(184,69,47,.12);color:#b8452f}
-.sect{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a08a74;font-weight:700;margin:0 0 3px}
-.qen{font-size:16.5px;font-weight:700;line-height:1.4;color:#241f1b;margin:0}
-.qar{direction:rtl;text-align:right;font-size:14.5px;color:#6f6052;margin:9px 0 0;line-height:1.95;
+.badge.ghost{background:rgba(167,139,250,.10);color:#c3b6ff;border-color:rgba(167,139,250,.42);
+  box-shadow:0 0 14px rgba(167,139,250,.12)}
+.sect{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e93ad;font-weight:700;margin:0 0 3px}
+.qen{font-size:16.5px;font-weight:700;line-height:1.4;color:#edf3ff;margin:0}
+.qar{direction:rtl;text-align:right;font-size:14.5px;color:#c2d2e6;margin:9px 0 0;line-height:1.95;
   font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
 pre.code{
   direction:ltr;text-align:left;margin:11px 0 0;padding:11px 12px;border-radius:11px;
-  background:rgba(44,38,34,.055);border-left:3px solid #dcc8b2;
+  background:rgba(255,255,255,.045);border-left:3px solid rgba(111,227,239,.45);
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  font-size:12px;line-height:1.6;color:#3a3129;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;
+  font-size:12px;line-height:1.6;color:#b9d2ea;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;
 }
+
 .opts{margin:14px 0 0;padding:0;list-style:none}
 .opt{
-  display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;color:#2c2622;
-  background:rgba(255,255,255,.78);border:1px solid rgba(150,126,102,.22);border-radius:12px;
+  display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;color:#dce7f6;
+  background:rgba(255,255,255,.045);border:1px solid rgba(126,168,214,.20);border-radius:12px;
   padding:13px 44px 13px 12px;margin:0 0 8px;min-height:52px;cursor:pointer;position:relative;
   -webkit-appearance:none;appearance:none;touch-action:manipulation;
+  transition:background-color .2s ease,border-color .2s ease;
 }
 .opt:last-child{margin-bottom:0}
-.opt .lt{display:inline-block;width:20px;font-weight:800;color:#a08a74}
-.opt.right{background:#1e7a45;border-color:#1e7a45;color:#fff}
-.opt.right .lt{color:rgba(255,255,255,.75)}
-.opt.wrong{background:#b23a2c;border-color:#b23a2c;color:#fff}
-.opt.wrong .lt{color:rgba(255,255,255,.75)}
+.opt:active{background:rgba(111,227,239,.10);border-color:rgba(111,227,239,.45)}
+.opt .lt{display:inline-block;width:20px;font-weight:800;color:#7f93ad}
+.opt .ring{position:absolute;left:-1px;top:-1px;right:-1px;bottom:-1px;border-radius:12px;
+  border:1.5px solid rgba(111,227,239,.80);opacity:0;pointer-events:none}
+.opt.right{background:rgba(95,227,176,.16);border-color:rgba(95,227,176,.65);color:#eafff6;
+  box-shadow:0 0 18px rgba(95,227,176,.18)}
+.opt.right .lt{color:rgba(233,255,247,.72)}
+.opt.right .ring{border-color:rgba(95,227,176,.85)}
+.opt.wrong{background:rgba(255,122,138,.14);border-color:rgba(255,122,138,.62);color:#ffeef1;
+  box-shadow:0 0 18px rgba(255,122,138,.14)}
+.opt.wrong .lt{color:rgba(255,238,241,.72)}
+.opt.wrong .ring{border-color:rgba(255,122,138,.85)}
 .opt.locked{cursor:default}
+.opt.pulse .ring{animation:ringOut .60s ease-out both}
+@keyframes ringOut{0%{opacity:.90;transform:scale(1)}100%{opacity:0;transform:scale(1.03)}}
+.opt.pulse{animation:optPulse .55s ease-out both}
+@keyframes optPulse{0%{transform:scale(1)}35%{transform:scale(1.018)}100%{transform:scale(1)}}
+.opt.shake{animation:optShake .42s ease-in-out both}
+@keyframes optShake{0%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}
+  60%{transform:translateX(-3px)}80%{transform:translateX(2px)}100%{transform:translateX(0)}}
+.opt.shake.pulse{animation:optShakePulse .50s ease-in-out both}
+@keyframes optShakePulse{0%{transform:translateX(0) scale(1)}18%{transform:translateX(-5px) scale(1.015)}
+  36%{transform:translateX(4px) scale(1.015)}56%{transform:translateX(-3px) scale(1)}
+  78%{transform:translateX(2px) scale(1)}100%{transform:translateX(0) scale(1)}}
+
 .tick{position:absolute;right:16px;top:50%;width:13px;height:7px;margin-top:-6px;
   border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg);-webkit-transform:rotate(-45deg)}
 .cross{position:absolute;right:14px;top:50%;margin-top:-14px;font-size:20px;line-height:28px;color:#fff;font-weight:700}
-.fb{margin:13px 0 0;font-size:14px;font-weight:700;color:#8a7663;min-height:20px}
-.fb.good{color:#1e7a45}
-.fb.bad{color:#b23a2c}
-.fb .ar{direction:rtl;display:block;font-weight:600;font-size:13px;margin-top:2px;color:#8a7663}
+
+.fb{margin:13px 0 0;font-size:14px;font-weight:700;color:#93a6bf;min-height:20px}
+.fb.good{color:#6ee7b0}
+.fb.bad{color:#ff9aa8}
+.fb .ar{direction:rtl;display:block;font-weight:600;font-size:13px;margin-top:2px;color:#93a6bf}
+
 .btn{
-  display:block;width:100%;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:13px;
+  display:block;width:100%;font:inherit;font-size:16px;font-weight:700;border-radius:13px;
   padding:15px 16px;margin:14px 0 0;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;
-  background:#2c2622;color:#fff;
+  background:linear-gradient(135deg,rgba(111,227,239,.22),rgba(139,123,240,.26));
+  color:#eaf7fd;border:1px solid rgba(111,227,239,.42);
+  box-shadow:0 8px 24px rgba(111,227,239,.10);
 }
-.btn.green{background:#1e7a45}
-.btn.ghostbtn{background:rgba(255,255,255,.8);color:#2c2622;border:1px solid rgba(150,126,102,.28)}
+.btn.green{background:linear-gradient(135deg,rgba(95,227,176,.24),rgba(111,227,239,.16));
+  border-color:rgba(95,227,176,.50);color:#e9fff7;box-shadow:0 8px 24px rgba(95,227,176,.10)}
+.btn.ghostbtn{background:rgba(255,255,255,.05);color:#cddcee;border:1px solid rgba(126,168,214,.22);
+  box-shadow:none}
 .btn.small{font-size:14px;padding:12px 14px;margin-top:12px}
-.navrow{display:flex;gap:10px;margin-top:14px}
+.navrow{display:flex;margin-top:14px}
 .navrow .btn{flex:1 1 0;margin:0;min-width:0}
-.navrow .btn:disabled{opacity:.5;cursor:default}
-.res{text-align:center;padding:8px 4px 4px}
-.res .big{font-size:46px;font-weight:800;line-height:1.05;color:#241f1b;letter-spacing:-.02em}
-.res .big small{font-size:20px;font-weight:700;color:#a08a74}
-.res .pct{font-size:13.5px;font-weight:700;color:#b8452f;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
-.res .grade{direction:rtl;margin-top:8px;font-size:18px;font-weight:800;color:#1e7a45;line-height:1.6}
-.res .score-label{font-size:13px;font-weight:700;color:#8a7663;margin-bottom:3px}
-.result-stack{display:grid;gap:14px}
-.closing-note p{direction:rtl;text-align:right;margin:0;font-size:15px;line-height:2.05;overflow-wrap:break-word;word-break:normal;
+.navrow .btn + .btn{margin-left:10px}
+.navrow .btn:disabled{opacity:.45;cursor:default}
+
+.scorecard{position:relative}
+.res{position:relative;z-index:1;text-align:center;padding:8px 4px 4px}
+.res .big{font-size:46px;font-weight:800;line-height:1.05;color:#f2f8ff;letter-spacing:-.02em;
+  text-shadow:0 0 26px rgba(111,227,239,.22)}
+.res .big small{font-size:20px;font-weight:700;color:#8ea3bd;text-shadow:none}
+.res .pct{font-size:13.5px;font-weight:700;color:#7fe3c4;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.res .grade{direction:rtl;margin-top:8px;font-size:18px;font-weight:800;color:#6ee7b0;line-height:1.6;
+  text-shadow:0 0 18px rgba(95,227,176,.22)}
+.res .score-label{font-size:13px;font-weight:700;color:#8ea3bd;margin-bottom:3px}
+.res .msg{font-size:15px;color:#a8bad2;margin:12px 0 0;line-height:1.55}
+.res .msg .ar{direction:rtl;display:block;margin-top:6px;font-size:14px;line-height:1.9;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+
+.result-stack{display:block}
+.result-stack > .card{margin:0 0 14px}
+.result-stack > .card:last-child{margin-bottom:0}
+.rv{animation:rvIn .50s cubic-bezier(.22,.61,.36,1) both}
+@keyframes rvIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}.d5{animation-delay:.50s}
+
+.burst{position:absolute;left:50%;top:62px;width:0;height:0;pointer-events:none;z-index:0}
+.burst .halo{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(111,227,239,.30) 0%,rgba(167,139,250,.14) 42%,rgba(0,0,0,0) 72%);
+  opacity:0;animation:haloOut 1.10s ease-out both}
+@keyframes haloOut{0%{opacity:0;transform:scale(.35)}25%{opacity:.90}100%{opacity:0;transform:scale(1.45)}}
+.burst .ray{position:absolute;left:0;top:0;width:0;height:0}
+.burst .dot{position:absolute;left:0;top:0;display:block;border-radius:50%;margin:-3px 0 0 -3px;
+  animation:fly 1.05s cubic-bezier(.15,.7,.3,1) both}
+.burst .dot.far{animation-name:flyFar}
+@keyframes fly{0%{opacity:0;transform:translate3d(0,0,0) scale(.40)}14%{opacity:.95}65%{opacity:.50}
+  100%{opacity:0;transform:translate3d(0,-96px,0) scale(.15)}}
+@keyframes flyFar{0%{opacity:0;transform:translate3d(0,0,0) scale(.40)}14%{opacity:.90}65%{opacity:.45}
+  100%{opacity:0;transform:translate3d(0,-138px,0) scale(.12)}}
+
+.closing-note p{direction:rtl;text-align:right;margin:0;font-size:15px;line-height:2.05;color:#cfdcee;
+  overflow-wrap:break-word;word-break:normal;
   font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
 .fire-icon{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.16em;direction:ltr}
 .fire-icon svg{display:block;width:100%;height:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.dhikr{direction:rtl;text-align:center;margin:12px 0 0;padding-top:9px;border-top:1px solid rgba(150,126,102,.16);font-size:12px;line-height:1.8;color:#9a8a79;
+
+.dhikr{direction:rtl;text-align:center;margin:12px 0 0;padding-top:9px;border-top:1px solid rgba(126,168,214,.14);
+  font-size:12px;line-height:1.8;color:#8497ae;
   font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
-.res .msg{font-size:15px;color:#6f6052;margin:12px 0 0;line-height:1.55}
-.res .msg .ar{direction:rtl;display:block;margin-top:6px;font-size:14px;line-height:1.9}
-.prog{height:9px;border-radius:6px;background:rgba(160,132,104,.2);overflow:hidden;margin:18px 0 0}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#e0a068,#b8452f)}
+
+.prog{height:9px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;margin:18px 0 0}
+.prog i{display:block;height:100%;width:0%;border-radius:6px;
+  background:linear-gradient(90deg,#6fe3ef,#a78bfa 55%,#5fe3b0);
+  box-shadow:0 0 10px rgba(111,227,239,.30);
+  transition:width .75s cubic-bezier(.34,.9,.3,1)}
+
 .hide{display:none}
-.pcard{margin:0 0 14px}
-.pcard .ttl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a08a74;font-weight:700;margin:0 0 4px}
-.note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#8a6a3a;background:rgba(224,160,104,.16);
-  border:1px solid rgba(224,160,104,.4);border-radius:10px;padding:9px 11px}
-.note b{color:#a1552b}
-.ans{margin:12px 0 0;padding:12px 13px;border-radius:12px;background:rgba(30,122,69,.09);border:1px solid rgba(30,122,69,.28)}
-.ans .row{font-size:14px;font-weight:700;color:#1e7a45;line-height:1.45}
-.ans .why{font-size:13.5px;color:#4a4038;margin:8px 0 0;line-height:1.6}
-.ans .why b{color:#241f1b}
-.foot{text-align:center;font-size:11.5px;color:#a08a74;margin:26px 0 0;line-height:1.7;letter-spacing:.02em}
-.foot b{color:#8d7a67}
-.foot .dot{margin:0 5px;color:#c9b49c}
+.pcard{margin:0 0 14px;animation:rvIn .46s cubic-bezier(.22,.61,.36,1) both}
+.pcard .ttl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7e93ad;font-weight:700;margin:0 0 4px}
+.note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#c7b9f5;background:rgba(167,139,250,.10);
+  border:1px solid rgba(167,139,250,.32);border-radius:10px;padding:9px 11px}
+.note b{color:#e0d7ff}
+.ans{margin:12px 0 0;padding:12px 13px;border-radius:12px;background:rgba(95,227,176,.08);
+  border:1px solid rgba(95,227,176,.28)}
+.ans.rv{animation:rvIn .30s ease-out both}
+.ans .row{font-size:14px;font-weight:700;color:#6ee7b0;line-height:1.45}
+.ans .why{font-size:13.5px;color:#bccbdd;margin:8px 0 0;line-height:1.6}
+.ans .why b{color:#edf3ff}
+
+.foot{text-align:center;font-size:11.5px;color:#8ea3bd;margin:26px 0 0;line-height:1.7;letter-spacing:.02em}
+.foot b{color:#8ea3bd}
+.foot .dot{margin:0 5px;color:#4f6a8a}
+
 @media (max-width:360px){
   .wrap{padding:16px 11px 36px}
   h1{font-size:23px}
@@ -138,6 +230,16 @@ pre.code{
   .opt{font-size:15px;padding-right:40px}
   pre.code{font-size:11.2px}
   .res .big{font-size:40px}
+  .res .grade{font-size:17px}
+  .closing-note p{font-size:14.5px;line-height:2}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .card.enterNext,.card.enterBack,.card.soft,.rv,.pcard,.ans.rv,
+  .opt.pulse,.opt.shake,.opt.shake.pulse,.opt.pulse .ring,.burst{animation:none !important}
+  .rv{opacity:1}
+  .burst{display:none}
+  .bar i,.prog i{transition:none}
 }
 </style>
 </head>
@@ -172,7 +274,6 @@ pre.code{
 
 <script>
 var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you can touch are called:","ar":"الأجزاء المادية التي يمكنك لمسها في الكمبيوتر تسمى:","code":"","opts":["Hardware","Software","Data","Information"],"correct":0},{"n":2,"en":"Which of the following is an input device?","ar":"أي مما يلي يُعد وحدة إدخال (input device)؟","code":"","opts":["Printer","Microphone","Monitor","Speakers"],"correct":1},{"n":3,"en":"Which of the following is an output device?","ar":"أي مما يلي يُعد وحدة إخراج (output device)؟","code":"","opts":["Keyboard","Mouse","Printer","Scanner"],"correct":2},{"n":4,"en":"Which part is called the brain of the computer?","ar":"أي جزء يُسمى عقل الكمبيوتر (brain)؟","code":"","opts":["CPU","RAM","Monitor","Keyboard"],"correct":0},{"n":5,"en":"RAM is:","ar":"ذاكرة RAM هي:","code":"","opts":["A non-volatile memory that keeps data permanently","An output device","A volatile memory that loses its data when the power is turned off","A type of optical disc"],"correct":2},{"n":6,"en":"One byte is equal to:","ar":"البايت (byte) الواحد يساوي:","code":"","opts":["4 bits","8 bits","16 bits","1,024 bits"],"correct":1},{"n":7,"en":"One kilobyte (KB) is equal to:","ar":"الكيلوبايت (KB) الواحد يساوي:","code":"","opts":["1,000 bytes","512 bytes","1,024 bytes","8 bytes"],"correct":2},{"n":8,"en":"Which of the following is an operating system?","ar":"أي مما يلي يُعد نظام تشغيل (operating system)؟","code":"","opts":["Windows","Scanner","Mouse","RAM"],"correct":0},{"n":9,"en":"A program that can damage files or the hard disk is called a:","ar":"البرنامج الذي يُتلف الملفات أو الهارد ديسك يسمى:","code":"","opts":["Virus","Antivirus","Firewall","Backup"],"correct":0},{"n":10,"en":"A network that links computers in different cities or countries is called a:","ar":"الشبكة التي تربط أجهزة في مدن أو دول مختلفة تسمى:","code":"","opts":["LAN","WWW","Backup","WAN"],"correct":3},{"n":11,"en":"Copying your computer files onto a separate storage device is called:","ar":"نسخ ملفاتك على جهاز تخزين منفصل يسمى:","code":"","opts":["Backup","Format","Freeware","Shareware"],"correct":0},{"n":12,"en":"Which device works as both an input device and an output device?","ar":"أي جهاز يعمل كوحدة إدخال وإخراج في نفس الوقت؟","code":"","opts":["Keyboard","Printer","Scanner","Touchscreen"],"correct":3},{"n":13,"en":"Which of the following is an example of secondary memory (storage device)?","ar":"أي مما يلي مثال على الذاكرة الثانوية (secondary memory)؟","code":"","opts":["USB flash drive","RAM","Monitor","Mouse"],"correct":0},{"n":14,"en":"Software that you can try for free for a trial period, but must pay for if you want to keep it, is called:","ar":"برنامج تجربه مجانًا لفترة تجريبية ثم تدفع للاستمرار فيه يسمى:","code":"","opts":["Freeware","Shareware","Backup","Antivirus"],"correct":1},{"n":15,"en":"The base of the binary number system is:","ar":"أساس (base) نظام الأعداد الثنائي هو:","code":"","opts":["8","10","16","2"],"correct":3},{"n":16,"en":"Which digits are used in the octal number system?","ar":"أي أرقام تُستخدم في النظام الثماني (octal)؟","code":"","opts":["0 and 1","0 to 9","0 to 9 and A to F","0 to 7"],"correct":3},{"n":17,"en":"In the hexadecimal system, the letter F represents the decimal value:","ar":"في النظام الست عشري، الحرف F يمثل القيمة العشرية:","code":"","opts":["16","15","14","10"],"correct":1},{"n":18,"en":"?How many binary bits are represented by one octal digit","ar":"كم بتًا ثنائيًا يمثل رقم ثماني واحد؟","code":"","opts":["2 bits","4 bits","8 bits","3 bits"],"correct":3},{"n":19,"en":"(1110110)2 = (?)10","ar":"حوّل من النظام الثنائي إلى العشري.","code":"","opts":["116","120","118","110"],"correct":2},{"n":20,"en":"(47)8 = (?)10","ar":"حوّل من النظام الثماني إلى العشري.","code":"","opts":["47","31","35","39"],"correct":3},{"n":21,"en":"(2F)16 = (?)10","ar":"حوّل من النظام الست عشري إلى العشري.","code":"","opts":["45","57","47","33"],"correct":2},{"n":22,"en":"(326)10 = (?)2","ar":"حوّل من النظام العشري إلى الثنائي.","code":"","opts":["101000101","100100110","110000110","101000110"],"correct":3},{"n":23,"en":"(0.375)10 = (?)2","ar":"حوّل الكسر العشري إلى النظام الثنائي.","code":"","opts":["0.011","0.101","0.110","0.111"],"correct":0},{"n":24,"en":"(101.1)2 = (?)8","ar":"حوّل من النظام الثنائي إلى الثماني.","code":"","opts":["5.1","4.5","5.4","6.4"],"correct":2},{"n":25,"en":"(1010.11)2 = (?)16","ar":"حوّل من النظام الثنائي إلى الست عشري.","code":"","opts":["A.3","5.C","A.C","C.A"],"correct":2},{"n":26,"en":"(1011)2 + (1101)2 = (?)2","ar":"اجمع العددين في النظام الثنائي.","code":"","opts":["10110","11010","11000","10100"],"correct":2},{"n":27,"en":"(1011)2 − (110)2 = (?)2","ar":"اطرح العدد الثاني من الأول في النظام الثنائي.","code":"","opts":["101","111","100","110"],"correct":0},{"n":28,"en":"(5A)16 + (27)16 = (?)16","ar":"اجمع العددين في النظام الست عشري.","code":"","opts":["7F","81","91","8F"],"correct":1},{"n":29,"en":"(125)8 = (?)10","ar":"حوّل من النظام الثماني إلى العشري.","code":"","opts":["95","85","75","125"],"correct":1},{"n":30,"en":"(A9)16 = (?)10","ar":"حوّل من النظام الست عشري إلى العشري.","code":"","opts":["159","169","179","109"],"correct":1},{"n":31,"en":"(101)2 × (11)2 = (?)2","ar":"اضرب العددين في النظام الثنائي.","code":"","opts":["1101","1011","1111","111"],"correct":2},{"n":32,"en":"What is the correct order of the steps to solve a problem on the computer?","ar":"ما الترتيب الصحيح لخطوات حل مسألة على الكمبيوتر؟","code":"","opts":["Write an algorithm, analyze the problem, draw a flowchart, convert it to a program, run and test","Analyze the problem, write an algorithm, draw a flowchart, convert it to a program, run and test","Draw a flowchart, analyze the problem, write an algorithm, run and test, convert it to a program","Analyze the problem, convert it to a program, write an algorithm, draw a flowchart, run and test"],"correct":1},{"n":33,"en":"An algorithm is:","ar":"الخوارزمية (algorithm) هي:","code":"","opts":["A graphical drawing made of shapes","A set of steps arranged to solve a specific problem","A type of computer hardware","A programming language"],"correct":1},{"n":34,"en":"A flowchart is:","ar":"المخطط الانسيابي (flowchart) هو:","code":"","opts":["A graphical representation of the sequence of operations in a program","A list of computer viruses","A type of memory","A kind of operating system"],"correct":0},{"n":35,"en":"In a flowchart, the oval shape is used to show:","ar":"في المخطط الانسيابي، الشكل البيضاوي يُستخدم لتمثيل:","code":"","opts":["A decision","Input and output of data","The start and the end of the program","A loop"],"correct":2},{"n":36,"en":"In a flowchart, the parallelogram shape is used for:","ar":"في المخطط الانسيابي، الشكل المتوازي الأضلاع يُستخدم لـ:","code":"","opts":["Start and end","A decision","Processing and storing values","Input and output of data"],"correct":3},{"n":37,"en":"In a flowchart, the diamond shape is used for:","ar":"في المخطط الانسيابي، شكل المعين يُستخدم لـ:","code":"","opts":["A decision (if statement)","Input and output of data","Start and end","Processing and storing values"],"correct":0},{"n":38,"en":"The operator % in a flowchart means:","ar":"المعامل ‎%‎ في المخطط الانسيابي يعني:","code":"","opts":["Division","Power","Multiplication","Remainder"],"correct":3},{"n":39,"en":"The Boolean operator AND means:","ar":"المعامل المنطقي AND يعني:","code":"","opts":["Only one condition must be true","The condition must be false","No condition is checked","All the conditions must be true"],"correct":3},{"n":40,"en":"In a flowchart, the rectangle shape is used for:","ar":"في المخطط الانسيابي، الشكل المستطيل يُستخدم لـ:","code":"","opts":["Processing and storing values","Start and end","A decision","Input and output of data"],"correct":0},{"n":41,"en":"In flowcharts, the relational operator != means:","ar":"في المخططات الانسيابية، المعامل ‎!=‎ يعني:","code":"","opts":["Equal to","Less than or equal to","Greater than or equal to","Not equal to"],"correct":3},{"n":42,"en":"In a flowchart, the hexagon shape is used for:","ar":"في المخطط الانسيابي، الشكل السداسي يُستخدم لـ:","code":"","opts":["Start and end","A decision","Looping and counters","Input and output of data"],"correct":2},{"n":43,"en":"In a flowchart, the flowline (arrow) is used to:","ar":"في المخطط الانسيابي، خط السير (السهم) يُستخدم لـ:","code":"","opts":["Store values","Make a decision","Show the order of the operations","Display the results"],"correct":2},{"n":44,"en":"The Boolean operator OR means:","ar":"المعامل المنطقي OR يعني:","code":"","opts":["All the conditions must be true","The condition must be false","No condition is checked","At least one condition must be true"],"correct":3},{"n":45,"en":"In a C++ program, the execution starts from the function:","ar":"في برنامج ‎C++‎ يبدأ التنفيذ من الدالة:","code":"","opts":["cout()","main()","start()","include()"],"correct":1},{"n":46,"en":"Which statement displays the word Hello on the screen?","ar":"أي عبارة تطبع كلمة Hello على الشاشة؟","code":"","opts":["cin >> \"Hello\";","print(\"Hello\");","cout << \"Hello\";","echo \"Hello\";"],"correct":2},{"n":47,"en":"Which header line allows us to use cin and cout?","ar":"أي سطر header يسمح لنا باستخدام cin و cout؟","code":"","opts":["#include <string>","#include <iostream>","using namespace std;","#include <cmath>"],"correct":1},{"n":48,"en":"Which data type is used to store a whole number?","ar":"أي نوع بيانات يُستخدم لتخزين عدد صحيح؟","code":"","opts":["int","string","char","bool"],"correct":0},{"n":49,"en":"Which of the following is a valid variable name?","ar":"أي مما يلي اسم متغير (variable) صحيح؟","code":"","opts":["2age","student name","total$","student_name"],"correct":3},{"n":50,"en":"Every statement in C++ must end with:","ar":"كل عبارة في ‎C++‎ يجب أن تنتهي بـ:","code":"","opts":["A colon :","A semicolon ;","A full stop .","A comma ,"],"correct":1},{"n":51,"en":"Which operator is used with cin to read data from the keyboard?","ar":"أي معامل يُستخدم مع cin لقراءة البيانات من الكيبورد؟","code":"","opts":["<<","==","&&",">>"],"correct":3},{"n":52,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 10, b = 3;       cout << a / b;","opts":["3.33","1","3","0"],"correct":2},{"n":53,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 10, b = 3;       cout << a % b;","opts":["3","0","1","10"],"correct":2},{"n":54,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 5;    a += 3;     cout << a;","opts":["8","5","3","15"],"correct":0},{"n":55,"en":"The keyword const is used to declare a variable whose value:","ar":"الكلمة المفتاحية const تُستخدم لتعريف متغير قيمته:","code":"","opts":["Cannot be changed","Is always zero","Is read from the keyboard","Can only store text"],"correct":0},{"n":56,"en":"Which line is a single-line comment in C++?","ar":"أي سطر يُعد تعليقًا (comment) من سطر واحد في ‎C++‎؟","code":"","opts":["** This is a comment","# This is a comment","-- This is a comment","// This is a comment"],"correct":3},{"n":57,"en":"Which data type is used to store the values true or false?","ar":"أي نوع بيانات يُستخدم لتخزين القيم true أو false؟","code":"","opts":["int","bool","char","string"],"correct":1},{"n":58,"en":"Which data type is used to store a single character such as 'A'?","ar":"أي نوع بيانات يُستخدم لتخزين حرف واحد مثل 'A'؟","code":"","opts":["string","char","bool","int"],"correct":1},{"n":59,"en":"Which of the following is used to print on a new line in C++?","ar":"أي مما يلي يُستخدم للطباعة في سطر جديد في ‎C++‎؟","code":"","opts":["endline","endl","newline","nextline"],"correct":1},{"n":60,"en":"What is the value of a after the following code?","ar":"ما قيمة a بعد الكود التالي؟","code":"int a = 5;    a++;","opts":["6","5","4","7"],"correct":0}],"programs":[{"n":1,"title":"Triangle area","en":"Write a C++ program that reads the base and the height of a triangle from the user, calculates its area using the formula Area = 0.5 × base × height, and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ قاعدة المثلث وارتفاعه من المستخدم، ويحسب مساحته بالقانون ‎Area = 0.5 × base × height‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float base, height, area;\n    cout << \"Enter base: \";\n    cin >> base;\n    cout << \"Enter height: \";\n    cin >> height;\n    area = 0.5 * base * height;\n    cout << \"Area of triangle = \" << area;\n    return 0;\n}","test":"Compiled and run with base 10 and height 5 → 25. Works.","why":"float keeps the decimals, so 0.5 × 10 × 5 prints 25 and not 25.0 rounded down. The two cin lines fill base and height before the formula runs."},{"n":2,"title":"Cylinder volume","en":"Write a C++ program that reads the radius and the height of a cylinder, calculates its volume using the formula V = π × r² × h (use π = 3.14), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ نصف قطر الأسطوانة وارتفاعها، ويحسب حجمها بالقانون ‎V = π × r² × h‎ (استخدم ‎π = 3.14‎) ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float radius, height, volume;\n    const float PI = 3.14;\n    cout << \"Enter radius: \";\n    cin >> radius;\n    cout << \"Enter height: \";\n    cin >> height;\n    volume = PI * radius * radius * height;\n    cout << \"Volume of cylinder = \" << volume;\n    return 0;\n}","test":"Compiled and run with radius 2 and height 10 → 125.6. Works.","why":"C++ has no power operator, so r² is written as radius * radius. PI is a const float, which means the compiler stops you if the program ever tries to change it."},{"n":3,"title":"Celsius to Fahrenheit","en":"Write a C++ program that reads a temperature in Celsius, converts it to Fahrenheit using the formula F = (5/9) ( C + 32), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ درجة حرارة بالسيلسيوس ويحوّلها إلى فهرنهايت بالقانون ‎F = (9/5) × C + 32‎ ثم يطبع الناتج.","note":"Correction F = (9/5) × C + 32. Using 9.0 / 5.0 keeps decimal precision.","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float celsius, fahrenheit;\n    cout << \"Enter temperature in Celsius: \";\n    cin >> celsius;\n    fahrenheit = (9.0 / 5.0) * celsius + 32;\n    cout << \"Temperature in Fahrenheit = \" << fahrenheit;\n    return 0;\n}","test":"Compiled and run at 100 → 212, at 0 → 32, at 37 → 98.6. Works.","why":"The decimals in 9.0 / 5.0 matter: 9 / 5 with two ints would give 1, and the conversion would come out wrong. Writing them as floats keeps 1.8."},{"n":4,"title":"Simple interest","en":"Write a C++ program that reads the principal amount (P), the annual interest rate in percent (R), and the time in years (T), calculates the simple interest using the formula I = (P × R × T) / 100, and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ المبلغ الأصلي (P) ونسبة الفائدة السنوية (R) والزمن بالسنوات (T) ويحسب الفائدة البسيطة بالقانون ‎I = (P × R × T) / 100‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float principal, rate, time, interest;\n    cout << \"Enter principal amount: \";\n    cin >> principal;\n    cout << \"Enter rate (%): \";\n    cin >> rate;\n    cout << \"Enter time (years): \";\n    cin >> time;\n    interest = (principal * rate * time) / 100;\n    cout << \"Simple Interest = \" << interest;\n    return 0;\n}","test":"Compiled and run with P 1000, R 5, T 2 → 100. Works.","why":"Three cin reads fill P, R and T, then the whole formula runs in one statement. Dividing by 100 turns the percentage into a fraction, so 5% is used as 0.05."},{"n":5,"title":"Price plus tax","en":"Write a C++ program that reads the price of one item and the quantity purchased, then calculates the total price including a 14% tax using the formula Total = price × quantity × (1 + 0.14), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ سعر القطعة والكمية المشتراة، ويحسب السعر الإجمالي شاملًا ضريبة ‎14%‎ بالقانون ‎Total = price × quantity × (1 + 0.14)‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float price, total;\n    int quantity;\n    const float TAX = 0.14;\n    cout << \"Enter item price: \";\n    cin >> price;\n    cout << \"Enter quantity: \";\n    cin >> quantity;\n    total = price * quantity * (1 + TAX);\n    cout << \"Total after tax = \" << total;\n    return 0;\n}","test":"Compiled and run with price 10 and quantity 3 → 34.2. Works.","why":"quantity is an int because you buy whole items; price and total are float because money has decimals. (1 + TAX) adds the 14% on top of the price instead of replacing it."},{"n":6,"title":"Kinetic energy","en":"Write a C++ program that reads the mass of an object (in kg) and its velocity (in m/s), calculates its kinetic energy using the formula KE = 0.5 × m × v², and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ كتلة الجسم بالكيلوجرام وسرعته بالمتر/ثانية، ويحسب طاقة الحركة بالقانون ‎KE = 0.5 × m × v²‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float mass, velocity, energy;\n    cout << \"Enter mass (kg): \";\n    cin >> mass;\n    cout << \"Enter velocity (m/s): \";\n    cin >> velocity;\n    energy = 0.5 * mass * velocity * velocity;\n    cout << \"Kinetic Energy = \" << energy;\n    return 0;\n}","test":"Compiled and run with mass 2 kg at 3 m/s → 9. Works.","why":"v² is written as velocity * velocity, the same way r² was written in program 2. Keeping every value in float keeps the result exact for the test numbers."}]};
-
 (function(){
   var Q = DATA.questions, P = DATA.programs, TOTAL = Q.length;
   var LET = ['a','b','c','d'];
@@ -198,7 +299,10 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     [32,44,'D \u00b7 Flowcharts and algorithms'],
     [45,60,'E \u00b7 C++ basics']
   ];
-  var st = { i:0, score:0, answers:new Array(TOTAL), done:0 };
+
+  var st = { i:0, score:0, answers:new Array(TOTAL), done:0, pulse:-1, shake:-1, shown:0 };
+  var reduce = false, gen = 0, scoreTimer = null, timerIds = [];
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { reduce = false; }
 
   function $(id){ return document.getElementById(id); }
   function esc(s){
@@ -211,21 +315,59 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   function top(){
     if (window.scrollTo) window.scrollTo(0,0);
   }
+  function later(fn, ms){ var id = setTimeout(fn, ms); timerIds.push(id); return id; }
+  function clearTimers(){
+    for (var k=0;k<timerIds.length;k++) clearTimeout(timerIds[k]);
+    timerIds = [];
+    if (scoreTimer){ clearInterval(scoreTimer); scoreTimer = null; }
+  }
+  var raf = (window.requestAnimationFrame) ?
+    function(fn){ window.requestAnimationFrame(fn); } :
+    function(fn){ setTimeout(fn, 16); };
 
-  function updateBar(){
-    $('stLeft').innerHTML = 'Question ' + (st.i+1) + ' of ' + TOTAL;
-    $('stScore').innerHTML = 'Score ' + st.score;
-    $('barFill').style.width = Math.round(st.done / TOTAL * 100) + '%';
+  function tick(dur, onStep){
+    if (reduce){ onStep(1); return; }
+    var g = gen, start = (new Date()).getTime();
+    function frame(){
+      if (g !== gen) return;
+      var p = ((new Date()).getTime() - start) / dur;
+      if (p > 1) p = 1;
+      onStep(p);
+      if (p < 1) raf(frame);
+    }
+    frame();
   }
 
-  function renderQ(){
+  function animateScore(){
+    var el = $('stScore');
+    if (!el) return;
+    var to = st.score, from = st.shown;
+    if (reduce || from === to){ st.shown = to; el.innerHTML = 'Score ' + to; return; }
+    var g = gen;
+    tick(420, function(p){
+      if (g !== gen) return;
+      var e = 1 - Math.pow(1 - p, 3);
+      var v = (p === 1) ? to : Math.round(from + (to - from) * e);
+      el.innerHTML = 'Score ' + v;
+      if (p === 1) st.shown = to;
+    });
+  }
+
+  function updateBar(){
+    var left = $('stLeft'), bar = $('barFill');
+    if (left) left.innerHTML = 'Question ' + (st.i+1) + ' of ' + TOTAL;
+    animateScore();
+    if (bar) bar.style.width = Math.round(st.done / TOTAL * 100) + '%';
+  }
+
+  function renderQ(dir){
     var q = Q[st.i], h = [], k, cls, mark, ok;
     var answered = st.answers[st.i] !== undefined, picked = st.answers[st.i];
     h.push('<div class="qhead"><div class="badge">' + q.n + '</div>');
-    h.push('<div style="flex:1 1 auto;min-width:0">');
+    h.push('<div class="qbody">');
     h.push('<p class="sect">' + esc(sectFor(q.n)) + '</p>');
     h.push('<p class="qen">' + esc(q.en) + '</p></div></div>');
-    h.push('<p class="qar">' + esc(q.ar) + '</p>');
+    h.push('<p class="qar" dir="rtl" lang="ar">' + esc(q.ar) + '</p>');
     if (q.code) h.push('<pre class="code">' + esc(q.code) + '</pre>');
     h.push('<div class="opts">');
     for (k=0;k<q.opts.length;k++){
@@ -234,9 +376,11 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
         cls += ' locked';
         if (k === q.correct){ cls += ' right'; mark = '<span class="tick"></span>'; }
         else if (k === picked){ cls += ' wrong'; mark = '<span class="cross">&times;</span>'; }
+        if (st.pulse === k) cls += ' pulse';
+        if (st.shake === k) cls += ' shake';
       }
       h.push('<button type="button" class="' + cls + '" data-opt="' + k + '">' +
-             '<span class="lt">' + LET[k] + ')</span>' + esc(q.opts[k]) + mark + '</button>');
+             '<span class="ring"></span><span class="lt">' + LET[k] + ')</span>' + esc(q.opts[k]) + mark + '</button>');
     }
     h.push('</div>');
     if (answered){
@@ -252,7 +396,13 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     }
     h.push('</div>');
     h.push('<p class="dhikr" dir="rtl" lang="ar">' + esc(DHIKR_SEQUENCE[st.i]) + '</p>');
-    $('qcard').innerHTML = h.join('');
+
+    var card = $('qcard');
+    card.innerHTML = h.join('');
+    st.pulse = -1; st.shake = -1;
+    card.className = 'card';
+    if (dir !== 0){ void card.offsetWidth; }
+    card.className = 'card ' + (dir < 0 ? 'enterBack' : (dir > 0 ? 'enterNext' : 'soft'));
     updateBar();
   }
 
@@ -261,19 +411,38 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     var q = Q[st.i];
     st.answers[st.i] = k; st.done++;
     if (k === q.correct) st.score++;
-    renderQ();
+    st.pulse = k;
+    st.shake = (k === q.correct) ? -1 : k;
+    renderQ(0);
   }
 
   function next(){
     if (st.i + 1 >= TOTAL){ finish(); return; }
     st.i++;
-    renderQ(); top();
+    renderQ(1); top();
   }
 
   function previous(){
     if (st.i <= 0) return;
     st.i--;
-    renderQ(); top();
+    renderQ(-1); top();
+  }
+
+  function buildBurst(){
+    if (reduce) return '';
+    var cols = ['#6fe3ef','#a78bfa','#5fe3b0','#8fb8ff'];
+    var n = 16, out = [], k, ang, far, size, col;
+    out.push('<span class="halo"></span>');
+    for (k=0;k<n;k++){
+      ang = Math.round(k * (360 / n) + (((k * 37) % 11) - 5));
+      far = (k % 3 === 0);
+      size = 3 + ((k * 7) % 4);
+      col = cols[k % cols.length];
+      out.push('<span class="ray" style="transform:rotate(' + ang + 'deg)">' +
+        '<i class="dot' + (far ? ' far' : '') + '" style="width:' + size + 'px;height:' + size + 'px;background:' + col +
+        ';box-shadow:0 0 ' + (size * 3) + 'px ' + col + ';animation-delay:' + (k * 22) + 'ms"></i></span>');
+    }
+    return out.join('');
   }
 
   function finish(){
@@ -282,42 +451,69 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     else if (pct >= 75){ grade = 'جيد جدا'; msg = 'Strong pass. Skim the ones you missed once.'; ar = 'نتيجة قوية، راجع الأخطاء مرة واحدة.'; }
     else if (pct >= 50){ grade = 'جيد'; msg = 'Halfway there. Run the pack again.'; ar = 'في منتصف الطريق، أعد المحاولة.'; }
     else { grade = 'محتاج مراجعة'; msg = 'Worth another pass through the pack.'; ar = 'راجع الباك من جديد ثم أعد المحاولة.'; }
-    $('rcard').innerHTML =
-      '<div class="card scorecard"><div class="res">' +
-      '<div class="score-label" dir="rtl">النتيجة</div>' +
-      '<div class="big">' + st.score + '<small> / ' + TOTAL + '</small></div>' +
-      '<div class="pct" dir="rtl">' + pct + '%</div>' +
-      '<div class="grade">التقدير: ' + grade + '</div>' +
-      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="msg">' + esc(msg) + '<span class="ar">' + esc(ar) + '</span></p>' +
-      '<button type="button" class="btn green" data-act="again">Try again</button>' +
-      '</div></div>' +
-      '<div class="card closing-note" dir="rtl" lang="ar"><p>متستناش الظروف تبقى مثالية عشان تبدأ، ابدأ باللي معاك، واتعب على نفسك في صمت، وخلي نجاحك هو اللي يتكلم عنك.. محدش هيبني مستقبلك غيرك، والوقت اللي بتضيعه النهارده ممكن يكون هو الفرق بينك وبين الشخص اللي نفسك تبقى زيه بكرة. <span class="fire-icon" role="img" aria-label="🔥"><span class="sr-only">🔥</span><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path fill="#f15a24" d="M18.4 2.8c-1.3 4.4-4.6 5.6-5.8 10-1.1-1.9-1.2-4.2-.8-6.1C7.3 10.1 4.2 15.6 4.2 21.1 4.2 29 10.4 34 18 34c7.6 0 13.8-5.3 13.8-12.8 0-7.4-4.9-14-13.4-18.4Z"/><path fill="#ffad33" d="M17.2 15.5c-.9 3.4-4.8 4.8-4.8 9.3 0 3.5 2.6 6.2 6 6.2s6-2.6 6-6c0-3.8-3-7.2-7.2-9.5Z"/><path fill="#ffe27a" d="M18.1 22.1c-.5 1.8-2.4 2.7-2.4 5 0 1.7 1.1 2.8 2.7 2.8s2.7-1.2 2.7-2.8c0-1.9-1.1-3.7-3-5Z"/></svg></span></p></div>';
-    $('qcard').className = 'card hide';
-    $('rcard').className = 'result-stack';
+
+    gen++;
+    clearTimers();
+
+    var h = [];
+    h.push('<div class="card scorecard rv">');
+    var burstHtml = buildBurst();
+    if (burstHtml) h.push('<div class="burst" aria-hidden="true">' + burstHtml + '</div>');
+    h.push('<div class="res">');
+    h.push('<div class="score-label" dir="rtl">النتيجة</div>');
+    h.push('<div class="big" id="bigScore">0<small> / ' + TOTAL + '</small></div>');
+    h.push('<div class="pct" id="pctScore" dir="rtl">0%</div>');
+    h.push('<div class="grade rv d2">التقدير: ' + grade + '</div>');
+    h.push('<div class="prog"><i id="resBar"></i></div>');
+    h.push('<p class="msg rv d3">' + esc(msg) + '<span class="ar">' + esc(ar) + '</span></p>');
+    h.push('<button type="button" class="btn green rv d4" data-act="again">Try again</button>');
+    h.push('</div></div>');
+    h.push('<div class="card closing-note rv d4" dir="rtl" lang="ar"><p>متستناش الظروف تبقى مثالية عشان تبدأ، ابدأ باللي معاك، واتعب على نفسك في صمت، وخلي نجاحك هو اللي يتكلم عنك.. محدش هيبني مستقبلك غيرك، والوقت اللي بتضيعه النهارده ممكن يكون هو الفرق بينك وبين الشخص اللي نفسك تبقى زيه بكرة. <span class="fire-icon" role="img" aria-label="🔥"><span class="sr-only">🔥</span><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path fill="#f15a24" d="M18.4 2.8c-1.3 4.4-4.6 5.6-5.8 10-1.1-1.9-1.2-4.2-.8-6.1C7.3 10.1 4.2 15.6 4.2 21.1 4.2 29 10.4 34 18 34c7.6 0 13.8-5.3 13.8-12.8 0-7.4-4.9-14-13.4-18.4Z"/><path fill="#ffad33" d="M17.2 15.5c-.9 3.4-4.8 4.8-4.8 9.3 0 3.5 2.6 6.2 6 6.2s6-2.6 6-6c0-3.8-3-7.2-7.2-9.5Z"/><path fill="#ffe27a" d="M18.1 22.1c-.5 1.8-2.4 2.7-2.4 5 0 1.7 1.1 2.8 2.7 2.8s2.7-1.2 2.7-2.8c0-1.9-1.1-3.7-3-5Z"/></svg></span></p></div>');
+
+    var rc = $('rcard'), qc = $('qcard');
+    rc.innerHTML = h.join('');
+    qc.className = 'card hide';
+    rc.className = 'result-stack';
     $('stLeft').innerHTML = 'Finished';
     $('stScore').innerHTML = 'Score ' + st.score + ' / ' + TOTAL;
+    st.shown = st.score;
     $('barFill').style.width = '100%';
     top();
+
+    var big = $('bigScore'), pctEl = $('pctScore'), resBar = $('resBar');
+    later(function(){
+      if (resBar) resBar.style.width = pct + '%';
+      tick(950, function(p){
+        var e = 1 - Math.pow(1 - p, 3);
+        var v = (p === 1) ? st.score : Math.round(st.score * e);
+        var pv = (p === 1) ? pct : Math.round(pct * e);
+        if (big) big.innerHTML = v + '<small> / ' + TOTAL + '</small>';
+        if (pctEl) pctEl.innerHTML = pv + '%';
+      });
+    }, 130);
   }
 
   function reset(){
+    gen++;
+    clearTimers();
     st.i = 0; st.score = 0; st.answers = new Array(TOTAL); st.done = 0;
+    st.shown = 0; st.pulse = -1; st.shake = -1;
     $('rcard').className = 'result-stack hide';
     $('qcard').className = 'card';
-    renderQ(); top();
+    renderQ(1);
+    top();
   }
 
   function renderP(){
     var h = [], k, p;
     for (k=0;k<P.length;k++){
       p = P[k];
-      h.push('<div class="card pcard" id="p' + k + '">');
+      h.push('<div class="card pcard" id="p' + k + '" style="animation-delay:' + (k * 60) + 'ms">');
       h.push('<div class="qhead"><div class="badge ghost">' + p.n + '</div>');
-      h.push('<div style="flex:1 1 auto;min-width:0">');
+      h.push('<div class="qbody">');
       h.push('<p class="ttl">Program ' + p.n + ' &middot; ' + esc(p.title) + '</p>');
       h.push('<p class="qen">' + esc(p.en) + '</p></div></div>');
-      h.push('<p class="qar">' + esc(p.ar) + '</p>');
+      h.push('<p class="qar" dir="rtl" lang="ar">' + esc(p.ar) + '</p>');
       if (p.note) h.push('<p class="note">' + esc(p.note) + '</p>');
       h.push('<pre class="code">' + esc(p.code) + '</pre>');
       h.push('<button type="button" class="btn ghostbtn small" data-p="' + k + '">Show answer and test run</button>');
@@ -335,7 +531,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     var btn = card.querySelector ? card.querySelector('.btn') : null;
     if (!box) return;
     var open = (box.className.indexOf('hide') === -1);
-    box.className = open ? 'ans hide' : 'ans';
+    box.className = open ? 'ans hide' : 'ans rv';
     if (btn) btn.innerHTML = open ? 'Show answer and test run' : 'Hide answer';
   }
 
@@ -371,7 +567,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     }
   }, false);
 
-  renderQ();
+  renderQ(1);
   renderP();
 })();
 </script>
