@@ -384,6 +384,25 @@ pre.code{
 .res .msg .ar{direction:rtl;display:block;margin-top:6px;font-size:14px;line-height:1.9;
   font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
 
+/* ===== finish box: his exact line in a glowing glass box ===== */
+.glowbox{position:relative;margin:18px 0 0;padding:20px 16px 16px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,rgba(var(--panel-top-rgb),.90),rgba(var(--panel-rgb),.80));
+  border:1.5px solid rgba(var(--c1-rgb),.55);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 0 0 1px rgba(var(--c1-rgb),.22),0 0 26px rgba(var(--c1-rgb),.50),0 0 66px rgba(var(--c2-rgb),.34),
+    0 0 120px rgba(var(--c1-rgb),.20),0 14px 30px rgba(var(--shadow-rgb),.26),inset 0 1px 0 rgba(255,255,255,.34);
+  animation:glowBreathe 4.6s ease-in-out infinite}
+.glowbox::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 78% at 50% 0%,rgba(var(--c1-rgb),.20),rgba(var(--c1-rgb),0) 62%)}
+@keyframes glowBreathe{
+  0%,100%{box-shadow:0 0 0 1px rgba(var(--c1-rgb),.22),0 0 26px rgba(var(--c1-rgb),.50),0 0 66px rgba(var(--c2-rgb),.34),
+    0 0 120px rgba(var(--c1-rgb),.20),0 14px 30px rgba(var(--shadow-rgb),.26),inset 0 1px 0 rgba(255,255,255,.34)}
+  50%{box-shadow:0 0 0 1px rgba(var(--c1-rgb),.40),0 0 40px rgba(var(--c1-rgb),.74),0 0 104px rgba(var(--c2-rgb),.52),
+    0 0 170px rgba(var(--c1-rgb),.30),0 16px 36px rgba(var(--shadow-rgb),.30),inset 0 1px 0 rgba(255,255,255,.46)}}
+.glowbox-msg{position:relative;margin:0;font-size:17.5px;font-weight:800;line-height:1.55;letter-spacing:-.01em;
+  color:var(--t-hero);text-shadow:0 0 18px rgba(var(--c1-rgb),.45)}
+.glowbox .btn{position:relative;margin:16px 0 0}
+@media (prefers-reduced-motion: reduce){.glowbox{animation:none}}
 .result-stack{display:block}
 .result-stack > .card{margin:0 0 14px}
 .result-stack > .card:last-child{margin-bottom:0}
@@ -1002,6 +1021,7 @@ pre.code{
   box-shadow:0 0 0 3px rgba(249,115,22,.14),0 4px 10px rgba(124,74,36,.30)}
 [data-theme="light"] .foot .dot{color:var(--t-dot)}
 [data-theme="light"] .scorecard .res{text-shadow:none}
+[data-theme="light"] .glowbox-msg{text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 16px rgba(249,115,22,.35)}
 
 /* ============================================================================
    THEME SWITCH  (lives in the header, clear of the three tabs)
@@ -1323,7 +1343,10 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     h.push('<div class="grade rv d2">التقدير: ' + grade + '</div>');
     h.push('<div class="prog"><i id="resBar"></i></div>');
     h.push('<p class="msg rv d3">' + esc(msg) + '<span class="ar">' + esc(ar) + '</span></p>');
-    h.push('<button type="button" class="btn green rv d4" data-act="again">Try again</button>');
+    h.push('<div class="glowbox rv d4">');
+    h.push('<p class="glowbox-msg">You finished them, I promise you\'ll ace the exam.</p>');
+    h.push('<button type="button" class="btn green" data-act="again">Review them again</button>');
+    h.push('</div>');
     h.push('</div></div>');
     h.push('<div class="card closing-note rv d4" dir="rtl" lang="ar"><p>متستناش الظروف تبقى مثالية عشان تبدأ، ابدأ باللي معاك، واتعب على نفسك في صمت، وخلي نجاحك هو اللي يتكلم عنك.. محدش هيبني مستقبلك غيرك، والوقت اللي بتضيعه النهارده ممكن يكون هو الفرق بينك وبين الشخص اللي نفسك تبقى زيه بكرة. <span class="fire-icon" role="img" aria-label="🔥"><span class="sr-only">🔥</span><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path fill="#f15a24" d="M18.4 2.8c-1.3 4.4-4.6 5.6-5.8 10-1.1-1.9-1.2-4.2-.8-6.1C7.3 10.1 4.2 15.6 4.2 21.1 4.2 29 10.4 34 18 34c7.6 0 13.8-5.3 13.8-12.8 0-7.4-4.9-14-13.4-18.4Z"/><path fill="#ffad33" d="M17.2 15.5c-.9 3.4-4.8 4.8-4.8 9.3 0 3.5 2.6 6.2 6 6.2s6-2.6 6-6c0-3.8-3-7.2-7.2-9.5Z"/><path fill="#ffe27a" d="M18.1 22.1c-.5 1.8-2.4 2.7-2.4 5 0 1.7 1.1 2.8 2.7 2.8s2.7-1.2 2.7-2.8c0-1.9-1.1-3.7-3-5Z"/></svg></span></p></div>');
 
