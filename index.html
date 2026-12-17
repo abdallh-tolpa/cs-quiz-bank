@@ -241,6 +241,257 @@ pre.code{
   .burst{display:none}
   .bar i,.prog i{transition:none}
 }
+
+/* ===== Explainer: same machine, six programs ===== */
+.tabs.three .tab{font-size:12.4px;padding:11px 4px}
+
+.x-head{padding:18px 15px 16px}
+.x-head .x-h{font-size:21px;font-weight:800;line-height:1.4;margin:8px 0 0;color:#f2f8ff;
+  text-shadow:0 0 22px rgba(111,227,239,.20);
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  direction:rtl;text-align:right}
+.x-head .x-sub{font-size:14px;color:#a8bad2;margin:8px 0 0;line-height:1.95;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-head .x-en{font-size:12.5px;color:#7f93ad;margin:8px 0 0;line-height:1.6}
+
+.x-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 0}
+@media (max-width:430px){.x-steps{grid-template-columns:1fr}}
+.x-step{position:relative;border-radius:13px;padding:11px 11px 12px;
+  background:linear-gradient(180deg,rgba(111,227,239,.09),rgba(12,19,34,.72));
+  border:1px solid rgba(111,227,239,.24);box-shadow:0 0 0 1px rgba(255,255,255,.02) inset}
+.x-step:nth-child(2){background:linear-gradient(180deg,rgba(167,139,250,.10),rgba(12,19,34,.72));
+  border-color:rgba(167,139,250,.26)}
+.x-step:nth-child(3){background:linear-gradient(180deg,rgba(95,227,176,.09),rgba(12,19,34,.72));
+  border-color:rgba(95,227,176,.26)}
+.x-step .n{font-size:10px;font-weight:800;letter-spacing:.14em;color:#7f93ad;text-transform:uppercase}
+.x-step .k{display:inline-block;margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;font-weight:700;color:#eaf7fd;background:rgba(255,255,255,.06);
+  border:1px solid rgba(126,168,214,.22);border-radius:7px;padding:2px 7px}
+.x-step .t{margin:7px 0 0;font-size:12.8px;line-height:1.75;color:#b9c9dd;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+
+.x-map{margin:14px 0 0;border-top:1px solid rgba(126,168,214,.14);padding-top:12px}
+.x-map .cap{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7e93ad;font-weight:700;margin:0 0 8px}
+.x-maprow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;padding:8px 0;
+  border-bottom:1px dashed rgba(126,168,214,.13)}
+.x-maprow:last-child{border-bottom:0}
+.x-maprow .b{width:22px;height:22px;border-radius:50%;background:rgba(167,139,250,.12);color:#c3b6ff;
+  border:1px solid rgba(167,139,250,.40);font-size:11px;font-weight:800;text-align:center;line-height:20px}
+.x-maprow .nm{font-size:13.5px;font-weight:700;color:#e7f0fb;line-height:1.4}
+.x-maprow .fx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  color:#8fe9f2;margin-top:3px;line-height:1.5;word-wrap:break-word;overflow-wrap:break-word}
+.x-maprow .in{font-size:11.5px;color:#8ea3bd;margin-top:2px}
+
+.x-arrows{margin:14px 0 0;border-radius:13px;padding:12px 13px;direction:rtl;text-align:right;
+  background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.28);
+  font-size:13px;line-height:1.95;color:#cbbff5;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-arrows .cap{font-weight:700;color:#d9cfff;margin:0 0 6px}
+.x-arrows .row{display:flex;align-items:baseline;gap:8px;padding:5px 0;
+  border-top:1px dashed rgba(167,139,250,.22)}
+.x-arrows .row b{flex:0 0 auto;color:#e6ddff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;background:rgba(0,0,0,.30);border-radius:6px;padding:1px 6px;direction:ltr}
+.x-arrows .row span{flex:1 1 auto;font-size:12.8px;line-height:1.85;color:#cbbff5}
+
+/* program card */
+.x-card{margin:0 0 16px}
+.x-top{display:flex;align-items:flex-start;gap:10px}
+.x-top .x-badge{flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  background:rgba(111,227,239,.10);color:#8fe9f2;border:1px solid rgba(111,227,239,.42);
+  box-shadow:0 0 14px rgba(111,227,239,.12);font-size:12.5px;font-weight:800;text-align:center;line-height:32px}
+.x-top .x-tt{flex:1 1 auto;min-width:0}
+.x-top .x-t1{font-size:17px;font-weight:800;color:#eef5ff;line-height:1.35}
+.x-top .x-t2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7e93ad;font-weight:700;margin-top:3px}
+.x-idea{margin:10px 0 0;font-size:14.5px;line-height:1.95;color:#d3e2f2;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-idea b{color:#8fe9f2;font-weight:700}
+.x-ideaEn{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:#8ea3bd}
+
+/* machine */
+.x-machine{margin:14px 0 0;border-radius:16px;padding:14px 11px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(111,227,239,.10),rgba(0,0,0,0) 62%),
+    linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.14));
+  border:1px solid rgba(126,168,214,.16);position:relative;overflow:hidden}
+.x-grid{display:grid;grid-template-columns:minmax(0,1fr) 16px 78px 16px minmax(0,1fr);
+  align-items:center;gap:2px;max-width:470px;margin:0 auto}
+.x-ins{display:flex;flex-direction:column;gap:7px;min-width:0}
+.x-chip{border-radius:11px;padding:7px 9px;min-width:0;
+  background:linear-gradient(180deg,rgba(111,227,239,.13),rgba(10,17,30,.86));
+  border:1px solid rgba(111,227,239,.32);box-shadow:0 0 16px rgba(111,227,239,.06)}
+.x-chip{text-align:center}
+.x-chip .l{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fc8d6;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-chip .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;
+  color:#f2fbff;line-height:1.25;margin-top:1px}
+.x-out{border-radius:12px;padding:9px 10px;min-width:0;text-align:center;
+  background:linear-gradient(180deg,rgba(95,227,176,.18),rgba(10,17,30,.86));
+  border:1px solid rgba(95,227,176,.46);box-shadow:0 0 22px rgba(95,227,176,.12)}
+.x-out .l{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fe3c2;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-out .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;font-weight:800;
+  color:#f0fff9;line-height:1.2;margin-top:1px;word-break:break-all}
+.x-out .u{font-size:10.5px;color:#9fdcc6;margin-top:2px}
+.x-gearwrap{position:relative;display:flex;align-items:center;justify-content:center;width:78px;height:78px}
+.x-gearwrap svg{position:absolute;inset:0;width:78px;height:78px;opacity:.9}
+.x-gearwrap .spin{animation:xSpin 9s linear infinite;transform-origin:50% 50%}
+.x-gearwrap .core{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 40% 32%,rgba(167,139,250,.34),rgba(9,15,28,.96) 72%);
+  border:1px solid rgba(167,139,250,.55);box-shadow:0 0 20px rgba(167,139,250,.26);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8.8px;font-weight:700;
+  color:#eee8ff;line-height:1.2;padding:0;white-space:nowrap;letter-spacing:-.1px;
+  text-shadow:0 0 10px rgba(167,139,250,.55)}
+.x-flow{position:relative;height:2px;border-radius:2px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,rgba(111,227,239,.75) 0 5px,rgba(111,227,239,.12) 5px 10px);
+  animation:xFlow .9s linear infinite}
+.x-flow.g{background:repeating-linear-gradient(90deg,rgba(95,227,176,.75) 0 5px,rgba(95,227,176,.12) 5px 10px)}
+.x-machine.run .x-chip{animation:xChipIn .5s cubic-bezier(.22,.61,.36,1) both}
+.x-machine.run .x-out{animation:xOutPop .55s cubic-bezier(.22,.61,.36,1) both;animation-delay:.34s}
+.x-machine.run .x-flow{animation:xFlow .9s linear infinite,xFade .6s ease-out both}
+.x-machine.kick .x-gearwrap .core{animation:xKick .45s cubic-bezier(.22,.61,.36,1) both}
+.x-machine.kick .x-out{animation:xOutPop .45s cubic-bezier(.22,.61,.36,1) both}
+@keyframes xSpin{to{transform:rotate(360deg)}}
+@keyframes xChipIn{from{opacity:0;transform:translate3d(-12px,0,0)}to{opacity:1;transform:none}}
+@keyframes xOutPop{0%{opacity:.2;transform:scale(.88)}62%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes xKick{0%{transform:rotate(0)}100%{transform:rotate(46deg)}}
+@keyframes xFlow{to{background-position:10px 0}}
+@keyframes xFade{from{opacity:0}to{opacity:1}}
+
+.x-tip{margin:12px 0 0;font-size:12.8px;line-height:1.9;color:#a9bdd4;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-tip b{color:#8fe9f2;font-weight:700}
+.x-legend{margin:9px 0 0;font-size:11px;color:#8ea3bd;text-align:center;letter-spacing:.02em;line-height:1.7}
+.x-legend span{display:block}
+
+/* sliders */
+.x-sliders{margin:12px 0 0}
+.x-srow{margin:0 0 10px}
+.x-srow:last-child{margin-bottom:0}
+.x-slab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 3px}
+.x-slab .nm{font-size:12.5px;font-weight:700;color:#cfe0f2}
+.x-slab .nm span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#8ea3bd}
+.x-slab .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:800;
+  color:#8fe9f2;min-width:52px;text-align:right}
+.x-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;background:transparent;
+  touch-action:pan-y}
+.x-range::-webkit-slider-runnable-track{height:7px;border-radius:6px;
+  background:linear-gradient(90deg,#6fe3ef 0%,#a78bfa var(--p,50%),rgba(255,255,255,.09) var(--p,50%));
+  box-shadow:0 0 12px rgba(111,227,239,.18)}
+.x-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f2feff,#6fe3ef 58%,#2f93ab);
+  border:1px solid rgba(240,255,255,.85);box-shadow:0 0 16px rgba(111,227,239,.60),0 2px 6px rgba(0,0,0,.45)}
+.x-range::-moz-range-track{height:7px;border-radius:6px;background:rgba(255,255,255,.09)}
+.x-range::-moz-range-progress{height:7px;border-radius:6px;
+  background:linear-gradient(90deg,#6fe3ef,#a78bfa);box-shadow:0 0 12px rgba(111,227,239,.18)}
+.x-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f2feff,#6fe3ef 58%,#2f93ab);
+  border:1px solid rgba(240,255,255,.85);box-shadow:0 0 16px rgba(111,227,239,.60)}
+.x-sub{margin:10px 0 0;border-radius:11px;padding:9px 11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.7;color:#cfe6f6;background:rgba(255,255,255,.04);
+  border:1px dashed rgba(126,168,214,.24);word-wrap:break-word;overflow-wrap:break-word}
+.x-sub b{color:#8fe9f2}
+
+/* code walkthrough */
+.x-codewrap{margin:14px 0 0}
+.x-code{border-radius:12px;overflow:hidden;border:1px solid rgba(126,168,214,.16);
+  background:rgba(255,255,255,.035)}
+.x-line{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0;align-items:start;
+  padding:3px 8px 3px 0;cursor:pointer;border-left:2px solid transparent;
+  transition:background-color .18s ease,border-color .18s ease}
+.x-line .ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;
+  color:#4f6a8a;text-align:right;padding-right:7px;line-height:1.75;user-select:none;padding-top:1px}
+.x-line code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;
+  line-height:1.75;color:#b9d2ea;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word}
+.x-line.on{background:linear-gradient(90deg,rgba(111,227,239,.16),rgba(111,227,239,.03));
+  border-left-color:#6fe3ef}
+.x-line.on .ln{color:#8fe9f2}
+.x-line.on code{color:#f2fbff}
+.x-line.done{opacity:.72}
+.x-line:active{background:rgba(111,227,239,.10)}
+.x-note{margin:10px 0 0;border-radius:12px;padding:10px 12px;min-height:58px;
+  background:linear-gradient(180deg,rgba(167,139,250,.14),rgba(12,19,34,.72));
+  border:1px solid rgba(167,139,250,.32)}
+.x-note .who{font-size:10.5px;letter-spacing:.02em;color:#b3a6f5;font-weight:800;direction:rtl;text-align:right}
+.x-note .say{margin:4px 0 0;font-size:13.5px;line-height:1.9;color:#e6defc;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-note .say code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+  background:rgba(0,0,0,.28);border-radius:5px;padding:1px 4px;direction:ltr;display:inline-block;color:#cfe6f6}
+.x-ctrls{display:flex;gap:8px;margin:10px 0 0}
+.x-ctrls .btn{margin:0;flex:1 1 0;font-size:13.5px;padding:11px 10px;border-radius:11px}
+.x-ctrls .btn[disabled]{opacity:.42;cursor:default}
+
+/* mistake */
+.x-mist{margin:14px 0 0;border-radius:13px;padding:11px 12px;
+  background:linear-gradient(180deg,rgba(255,122,138,.10),rgba(12,19,34,.72));
+  border:1px solid rgba(255,122,138,.34)}
+.x-mist .h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#ffb3be;
+  letter-spacing:.02em;direction:rtl;text-align:right}
+.x-mist .h .dot{width:7px;height:7px;border-radius:50%;background:#ff7a8a;box-shadow:0 0 10px rgba(255,122,138,.7)}
+.x-mist .en{margin:5px 0 0;font-size:11.5px;line-height:1.55;color:#c99aa3;direction:ltr;text-align:left}
+.x-mist .txt{margin:7px 0 0;font-size:13px;line-height:1.9;color:#ffd9de;direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-mist .txt code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+  background:rgba(0,0,0,.30);border-radius:5px;padding:1px 5px;direction:ltr;display:inline-block;color:#ffe6ea}
+.x-mrow{margin:8px 0 0;border-radius:10px;padding:8px 10px}
+.x-mrow .tag{display:block;font-size:9.5px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;
+  margin:0 0 3px;direction:rtl;text-align:right}
+.x-mrow code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;
+  line-height:1.65;direction:ltr;text-align:left;word-wrap:break-word;overflow-wrap:break-word}
+.x-mrow.bad{background:rgba(255,122,138,.09);border:1px solid rgba(255,122,138,.30)}
+.x-mrow.bad .tag{color:#ffb3be}
+.x-mrow.bad code{color:#ffe6ea}
+.x-mrow.good{background:rgba(95,227,176,.09);border:1px solid rgba(95,227,176,.30)}
+.x-mrow.good .tag{color:#8fe3c2}
+.x-mrow.good code{color:#dcffef}
+.x-mist .num{margin:8px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.x-mist .num span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  border-radius:7px;padding:3px 7px;border:1px solid rgba(255,122,138,.34);color:#ffc9d1;
+  background:rgba(255,122,138,.08)}
+.x-mist .num span.ok{border-color:rgba(95,227,176,.34);color:#c8ffe6;background:rgba(95,227,176,.08)}
+.x-mist .num span.hint{border-color:rgba(126,168,214,.30);color:#a8bad2;background:rgba(255,255,255,.04);
+  font-family:"Geeza Pro","SF Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif;font-size:11px;
+  line-height:1.7;padding:3px 8px}
+
+.x-xfoot{margin:18px 0 0;border-radius:13px;padding:12px 13px;direction:rtl;text-align:right;
+  font-size:13px;line-height:2;color:#c7d6e8;
+  background:linear-gradient(180deg,rgba(95,227,176,.07),rgba(12,19,34,.72));
+  border:1px solid rgba(95,227,176,.24);
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.x-xfoot b{color:#8fe3c2}
+
+@media (max-width:340px){
+  .x-chip{padding:7px 6px}
+  .x-chip .l{font-size:8.4px;letter-spacing:0}
+  .x-out{padding:8px 7px}
+  .x-out .l{font-size:8.4px;letter-spacing:0}
+  .x-out .v{font-size:15px}
+}
+@media (max-width:400px){
+  .x-grid{grid-template-columns:minmax(0,1fr) 14px 64px 14px minmax(0,1fr)}
+  .x-gearwrap{width:64px;height:64px}
+  .x-gearwrap svg{width:64px;height:64px}
+  .x-gearwrap .core{width:46px;height:46px;font-size:8.6px}
+  .x-chip .v{font-size:13.5px}
+  .x-out .v{font-size:16px}
+  .x-line code{font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){
+  .x-gearwrap .spin,.x-flow,.x-machine.run .x-chip,.x-machine.run .x-out,
+  .x-machine.run .x-flow,.x-machine.kick .x-gearwrap .core,.x-machine.kick .x-out{animation:none !important}
+}
+
+/* bridge from the C++ tab into the explainer */
+.x-bridge{margin:0 0 14px;border-radius:14px;padding:12px 13px;
+  background:linear-gradient(180deg,rgba(167,139,250,.12),rgba(12,19,34,.72));
+  border:1px solid rgba(167,139,250,.30);direction:rtl;text-align:right;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  font-size:13.5px;color:#d8cff8;line-height:1.9}
+.x-bridge .x-link{-webkit-appearance:none;appearance:none;font:inherit;font-size:13px;font-weight:800;
+  color:#0a1220;background:linear-gradient(135deg,#6fe3ef,#a78bfa);border:0;border-radius:9px;
+  padding:6px 11px;margin:0 6px;cursor:pointer;box-shadow:0 6px 18px rgba(111,227,239,.22)}
+.x-bridge .x-bridge-note{display:block;margin-top:5px;font-size:12px;color:#a8bad2}
+
 </style>
 </head>
 <body>
@@ -253,9 +504,10 @@ pre.code{
     <p class="sub-ar">٦٠ سؤالًا و٦ برامج. اختر إجابتك ليظهر الصواب بعدها.</p>
   </div>
 
-  <div class="tabs" id="tabs">
+  <div class="tabs three" id="tabs">
     <button type="button" class="tab on" data-tab="q">Questions &middot; 60</button>
     <button type="button" class="tab" data-tab="p">C++ &middot; 6</button>
+    <button type="button" class="tab" data-tab="e">&#1575;&#1588;&#1585;&#1581;&#1604;&#1610;</button>
   </div>
 
   <section id="paneQ">
@@ -268,6 +520,7 @@ pre.code{
   </section>
 
   <section id="paneP" class="hide"></section>
+  <section id="paneE" class="hide"></section>
 
   <div class="foot">CS Study Pack<span class="dot">&middot;</span>by Team Study Core<span class="dot">&middot;</span>60 questions, 6 C++ programs</div>
 </div>
@@ -538,6 +791,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   function switchTab(name){
     $('paneQ').className = (name === 'q') ? '' : 'hide';
     $('paneP').className = (name === 'p') ? '' : 'hide';
+    $('paneE').className = (name === 'e') ? '' : 'hide';
     var tabs = $('tabs').getElementsByTagName('button');
     for (var k=0;k<tabs.length;k++){
       tabs[k].className = (tabs[k].getAttribute('data-tab') === name) ? 'tab on' : 'tab';
@@ -570,6 +824,596 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   renderQ(1);
   renderP();
 })();
+</script>
+<script>
+/* Explainer content, programs 1-3.
+   Notes use «...» to mark a code token the renderer wraps in <code>. */
+function xNum(x){
+  if (!isFinite(x)) return '—';
+  var s = (Math.round(x * 100) / 100).toFixed(2);
+  s = s.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+  return s;
+}
+
+window.XP = [
+{
+  n: 1,
+  title: 'Triangle area',
+  titleAr: 'مساحة المثلث',
+  ideaAr: 'مساحة المثلث = نص مساحة المستطيل اللي حواليه. عشان كده بنضرب في «0.5» في الآخر.',
+  ideaEn: 'A triangle is half the rectangle around it, so the formula ends with × 0.5.',
+  gear: '0.5·b·h',
+  inputs: [
+    {key:'base',   label:'base',   labelAr:'القاعدة',  min:0, max:20, step:1, val:10},
+    {key:'height', label:'height', labelAr:'الارتفاع', min:0, max:20, step:1, val:5}
+  ],
+  out: {label:'area', labelAr:'المساحة', unit:''},
+  calc: function(v){ return 0.5 * v.base * v.height; },
+  sub: function(v, r){ return 'area = 0.5 × ' + xNum(v.base) + ' × ' + xNum(v.height) + ' = ' + r; },
+  lines: [
+    ['#include <iostream>', 'بنجيب صندوق الأدوات اللي فيه الطبع «cout» والقراءة «cin». من غير السطر ده البرنامج مش هيعرف يطبع حاجة.', ''],
+    ['using namespace std;', 'عشان نكتب «cout» على طول من غير ما نكتب «std::» قبلها كل مرة. سطر شكلي بس بيوفر كتابة.', ''],
+    ['int main()', 'هنا بيبدأ البرنامج. أي برنامج C++ لازم يكون فيه «main»، والكمبيوتر بيبدأ منها.', ''],
+    ['{', 'قوس فتح: معناها "جسم الدالة اللي جاية دي كلها جوّه".', ''],
+    ['float base, height, area;', 'بنحجز 3 صناديق أرقام عشرية: واحد للقاعدة، واحد للارتفاع، وواحد هنحط فيه الناتج.', ''],
+    ['cout << "Enter base: ";', 'بنطلب من المستخدم يكتب القاعدة. اللي بين علامتين التنصيص بيتطبع زي ما هو.', ''],
+    ['cin >> base;', 'بنستقبل الرقم اللي كتبه ونحطه في صندوق «base». السهم «>>» داخل ناحية الصندوق.', 'in0'],
+    ['cout << "Enter height: ";', 'نطلب منه الارتفاع كمان.', ''],
+    ['cin >> height;', 'الرقم اللي كتبه بيتحفظ في صندوق «height».', 'in1'],
+    ['area = 0.5 * base * height;', 'ده الترس: بنعوّض في القانون ونحفظ الناتج في صندوق «area». مفيش طباعة هنا، حساب بس.', 'gear'],
+    ['cout << "Area of triangle = " << area;', 'بنطبع الكلام وبعده قيمة «area». السهم «<<» خارج من البرنامج ناحية الشاشة.', 'out'],
+    ['return 0;', 'معناها: البرنامج خلص شغله بنجاح. آخر سطر في أي «main».', ''],
+    ['}', 'قوس قفل: نهاية الدالة.', '']
+  ],
+  mistake: {
+    head: 'نسيان الـ 0.5',
+    en: 'Forgetting the 0.5 doubles the answer.',
+    wrong: 'area = base * height;',
+    wrongCalc: function(v){ return v.base * v.height; },
+    why: 'لو نسيت «0.5»، انت بتحسب مساحة المستطيل كله مش المثلث. الناتج بيطلع ضعف المساحة الصح، والبرنامج مش هيشتكي ولا هيطلع خطأ، هيديك رقم كبير وانت مصدّقه.',
+    right: 'area = 0.5 * base * height;'
+  }
+},
+{
+  n: 2,
+  title: 'Cylinder volume',
+  titleAr: 'حجم الأسطوانة',
+  ideaAr: 'الحجم = مساحة القاعدة × الارتفاع. والقاعدة دايرة، ومساحة الدايرة = «3.14 × r × r». يعني بنحسب وش الدايرة الأول وبعدين نضربه في الطول.',
+  ideaEn: 'Volume = area of the circular base × height, and the base area is 3.14 × r × r.',
+  gear: 'π·r²·h',
+  inputs: [
+    {key:'radius', label:'radius', labelAr:'نصف القطر', min:0.5, max:5, step:0.5, val:2.5},
+    {key:'height', label:'height', labelAr:'الارتفاع',  min:1, max:20, step:1, val:10}
+  ],
+  out: {label:'volume', labelAr:'الحجم', unit:''},
+  calc: function(v){ return 3.14 * v.radius * v.radius * v.height; },
+  sub: function(v, r){ return 'volume = 3.14 × ' + xNum(v.radius) + ' × ' + xNum(v.radius) + ' × ' + xNum(v.height) + ' = ' + r; },
+  lines: [
+    ['#include <iostream>', 'نفس أول سطر في أي برنامج: بنجيب أدوات القراءة والطبع.', ''],
+    ['using namespace std;', 'نفس السطر الشكلي اللي بيوفر كتابة «std::».', ''],
+    ['int main()', 'بداية البرنامج.', ''],
+    ['{', 'قوس فتح جسم الدالة.', ''],
+    ['float radius, height, volume;', '3 صناديق عشرية: نصف القطر، الارتفاع، الحجم.', ''],
+    ['const float PI = 3.14;', 'صندوق اسمه «PI» جوّه «3.14». كلمة «const» معناها: ممنوع تغيّر الرقم ده بعد كده، ولو حاولت الكومبايلر هيوقفك. أحسن من ما تكتب 3.14 كل مرة.', ''],
+    ['cout << "Enter radius: ";', 'نطلب نصف القطر.', ''],
+    ['cin >> radius;', 'بيتخزن في «radius». جرّب تحرّك السلايدر وشوف الرقم اللي جوّه الصندوق بيتغير.', 'in0'],
+    ['cout << "Enter height: ";', 'نطلب الارتفاع.', ''],
+    ['cin >> height;', 'بيتخزن في «height».', 'in1'],
+    ['volume = PI * radius * radius * height;', 'الترس: «radius * radius» هي r². C++ مفيهاش علامة أس، فبنكتب الضرب مرتين. وبعدين × الارتفاع.', 'gear'],
+    ['cout << "Volume of cylinder = " << volume;', 'نطبع الناتج.', 'out'],
+    ['return 0;', 'البرنامج خلص بنجاح.', ''],
+    ['}', 'قفل الدالة.', '']
+  ],
+  mistake: {
+    head: 'استخدام int لنصف القطر',
+    en: 'An int radius throws the fraction away without a warning.',
+    wrong: 'int radius;',
+    wrongCalc: function(v){ var r = Math.trunc(v.radius); return 3.14 * r * r * v.height; },
+    why: 'لو نصف القطر «int» والمستخدم كتب 2.5، الصندوق بيشيل 2 بس. الكسر بيتقطع من غير أي تحذير، والحجم بيطلع أصغر من الحقيقة. أي حاجة فيها كسور (طول، مسافة، فلوس) لازم «float».',
+    right: 'float radius;'
+  }
+},
+{
+  n: 3,
+  title: 'Celsius to Fahrenheit',
+  titleAr: 'من سيلسيوس لفهرنهايت',
+  ideaAr: 'كل درجة سيلسيوس = «1.8» درجة فهرنهايت، وفيه 32 درجة فرق في نقطة البداية. عشان كده: اضرب في «9/5» وبعدين اجمع 32.',
+  ideaEn: 'Fahrenheit = Celsius × 9/5 + 32. Multiply first, add 32 after.',
+  gear: 'C·9/5+32',
+  inputs: [
+    {key:'celsius', label:'celsius', labelAr:'سيلسيوس', min:-20, max:100, step:1, val:37}
+  ],
+  out: {label:'fahrenheit', labelAr:'فهرنهايت', unit:''},
+  calc: function(v){ return (9/5) * v.celsius + 32; },
+  sub: function(v, r){ return 'fahrenheit = (9.0/5.0) × ' + xNum(v.celsius) + ' + 32 = ' + r; },
+  lines: [
+    ['#include <iostream>', 'أدوات القراءة والطبع.', ''],
+    ['using namespace std;', 'السطر الشكلي المعتاد.', ''],
+    ['int main()', 'بداية البرنامج.', ''],
+    ['{', 'قوس فتح.', ''],
+    ['float celsius, fahrenheit;', 'صندوقين: واحدة للحرارة بالسيلسيوس، وواحدة للناتج بالفهرنهايت.', ''],
+    ['cout << "Enter temperature in Celsius: ";', 'بنطلب الدرجة بالسيلسيوس.', ''],
+    ['cin >> celsius;', 'بتتخزن في «celsius». جرّب 100 وشوف الناتج 212.', 'in0'],
+    ['fahrenheit = (9.0 / 5.0) * celsius + 32;', 'الترس. النقطة في «9.0 / 5.0» هي أهم حاجة في السطر: بتخلي القسمة قسمة كسور فتطلع 1.8. الضرب الأول وبعدين + 32.', 'gear'],
+    ['cout << "Temperature in Fahrenheit = " << fahrenheit;', 'نطبع الناتج.', 'out'],
+    ['return 0;', 'خلصنا بنجاح.', ''],
+    ['}', 'قفل الدالة.', '']
+  ],
+  mistake: {
+    head: 'قسمة الأعداد الصحيحة: 9 / 5',
+    en: 'Integer division: 9/5 is 1, not 1.8.',
+    wrong: 'fahrenheit = (9 / 5) * celsius + 32;',
+    wrongCalc: function(v){ return (9/5|0) * v.celsius + 32; },
+    why: '«9» و«5» الاتنين أعداد صحيحة (int)، فـ C++ بتعمل قسمة صحيحة: 9 ÷ 5 = 1 وترمي الباقي. يعني ضربت في 1 بدل 1.8، والتحويل بقى «+ 32» بس. الحل: «9.0 / 5.0» أو «9.0 / 5» — رقم عشري واحد كفاية.',
+    right: 'fahrenheit = (9.0 / 5.0) * celsius + 32;'
+  }
+}
+];
+
+</script>
+<script>
+/* Explainer content, programs 4-6. */
+window.XP.push(
+{
+  n: 4,
+  title: 'Simple interest',
+  titleAr: 'الفايدة البسيطة',
+  ideaAr: 'الفايدة = نسبة من المبلغ الأصلي بتتحسب كل سنة. بنضرب المبلغ × النسبة × السنين، والـ«/ 100» بتحوّل النسبة من "في المية" لرقم عادي.',
+  ideaEn: 'Interest = principal × rate × time, then divide by 100 to turn a percent into a number.',
+  gear: 'P·R·T/100',
+  inputs: [
+    {key:'principal', label:'principal', labelAr:'المبلغ',   min:100, max:10000, step:100, val:1000},
+    {key:'rate',      label:'rate %',    labelAr:'النسبة',   min:0,   max:20,    step:0.5, val:5},
+    {key:'time',      label:'time (y)',  labelAr:'السنين',   min:0,   max:10,    step:1,   val:2}
+  ],
+  out: {label:'interest', labelAr:'الفايدة', unit:''},
+  calc: function(v){ return (v.principal * v.rate * v.time) / 100; },
+  sub: function(v, r){ return 'interest = (' + xNum(v.principal) + ' × ' + xNum(v.rate) + ' × ' + xNum(v.time) + ') / 100 = ' + r; },
+  lines: [
+    ['#include <iostream>', 'أدوات القراءة والطبع.', ''],
+    ['using namespace std;', 'السطر الشكلي المعتاد.', ''],
+    ['int main()', 'بداية البرنامج.', ''],
+    ['{', 'قوس فتح.', ''],
+    ['float principal, rate, time, interest;', '4 صناديق: المبلغ، النسبة، السنين، والفايدة. النسبة ممكن تبقى 5.5 فبتاخد «float».', ''],
+    ['cout << "Enter principal amount: ";', 'نطلب المبلغ الأصلي.', ''],
+    ['cin >> principal;', 'بيتخزن في «principal».', 'in0'],
+    ['cout << "Enter rate (%): ";', 'نطلب النسبة السنوية.', ''],
+    ['cin >> rate;', 'بتتخزن في «rate» — اكتب 5 يعني 5%، من غير علامة النسبة.', 'in1'],
+    ['cout << "Enter time (years): ";', 'نطلب عدد السنين.', ''],
+    ['cin >> time;', 'بتتخزن في «time».', 'in2'],
+    ['interest = (principal * rate * time) / 100;', 'الترس: الضرب كله الأول، وبعدين نقسم على 100. الأقواس بتضمن إن القسمة تحصل في الآخر.', 'gear'],
+    ['cout << "Simple Interest = " << interest;', 'نطبع الفايدة لوحدها (مش المبلغ الكلي).', 'out'],
+    ['return 0;', 'خلصنا بنجاح.', ''],
+    ['}', 'قفل الدالة.', '']
+  ],
+  mistake: {
+    head: 'نسيان القسمة على 100',
+    en: 'Without /100 the interest comes out 100 times too big.',
+    wrong: 'interest = (principal * rate * time);',
+    wrongCalc: function(v){ return v.principal * v.rate * v.time; },
+    why: 'النسبة «5» معناها 5 من كل 100، يعني «0.05». من غير «/ 100» انت بتضرب في 5 كامل، فالفايدة بتطلع أكبر 100 مرة. الغلطة دي مش بتطلع رسالة خطأ، بتطلع رقم ضخم وشكله مقنع.',
+    right: 'interest = (principal * rate * time) / 100;'
+  }
+},
+{
+  n: 5,
+  title: 'Price plus tax',
+  titleAr: 'السعر بعد الضريبة',
+  ideaAr: 'الإجمالي = سعر القطعة × الكمية × «1.14». الـ«1» دي سعر القطعة نفسه، و«0.14» هي الضريبة اللي بتتضاف فوقه.',
+  ideaEn: 'Total = price × quantity × 1.14, where 1 is the price itself and 0.14 is the 14% tax.',
+  gear: 'p·q·1.14',
+  inputs: [
+    {key:'price',    label:'price',    labelAr:'سعر القطعة', min:1, max:500, step:1, val:10},
+    {key:'quantity', label:'quantity', labelAr:'الكمية',     min:1, max:20,  step:1, val:3}
+  ],
+  out: {label:'total', labelAr:'الإجمالي', unit:''},
+  calc: function(v){ return v.price * v.quantity * (1 + 0.14); },
+  sub: function(v, r){ return 'total = ' + xNum(v.price) + ' × ' + xNum(v.quantity) + ' × 1.14 = ' + r; },
+  lines: [
+    ['#include <iostream>', 'أدوات القراءة والطبع.', ''],
+    ['using namespace std;', 'السطر الشكلي المعتاد.', ''],
+    ['int main()', 'بداية البرنامج.', ''],
+    ['{', 'قوس فتح.', ''],
+    ['float price, total;', 'صندوقين عشرية: سعر القطعة، والإجمالي.', ''],
+    ['int quantity;', 'الكمية «int» لأنك بتشتري قطع كاملة: 3 قطع، مش 3.5.', ''],
+    ['const float TAX = 0.14;', 'الضريبة في صندوق ثابت اسمه «TAX». لو النسبة اتغيرت بعدين، بتتغير من سطر واحد بس.', ''],
+    ['cout << "Enter item price: ";', 'نطلب سعر القطعة.', ''],
+    ['cin >> price;', 'بيتخزن في «price».', 'in0'],
+    ['cout << "Enter quantity: ";', 'نطلب الكمية.', ''],
+    ['cin >> quantity;', 'بتتخزن في «quantity».', 'in1'],
+    ['total = price * quantity * (1 + TAX);', 'الترس: السعر × الكمية الأول (السعر قبل الضريبة)، وبعدين × «1.14» اللي بيضيف الـ14%.', 'gear'],
+    ['cout << "Total after tax = " << total;', 'نطبع الإجمالي بعد الضريبة.', 'out'],
+    ['return 0;', 'خلصنا بنجاح.', ''],
+    ['}', 'قفل الدالة.', '']
+  ],
+  mistake: {
+    head: 'ضرب في 0.14 لوحدها',
+    en: 'Multiplying by 0.14 alone gives the tax, not the total.',
+    wrong: 'total = price * quantity * 0.14;',
+    wrongCalc: function(v){ return v.price * v.quantity * 0.14; },
+    why: '«0.14» لوحدها بتحسب مبلغ الضريبة بس، مش السعر. عشان تطلع الإجمالي لازم «1 + 0.14»: الواحد هو السعر، والكسر هو الضريبة. من غير الواحد انت بتبيع الضريبة لوحدها.',
+    right: 'total = price * quantity * (1 + TAX);'
+  }
+},
+{
+  n: 6,
+  title: 'Kinetic energy',
+  titleAr: 'طاقة الحركة',
+  ideaAr: 'طاقة الحركة بتزيد مع الكتلة بشكل عادي، لكن مع السرعة بتربيع. لو السرعة اتضاعفت، الطاقة بتبقى 4 أضعاف مش الضعف.',
+  ideaEn: 'Kinetic energy grows with mass, but with the square of velocity: double the speed, quadruple the energy.',
+  gear: '½·m·v²',
+  inputs: [
+    {key:'mass',     label:'mass kg', labelAr:'الكتلة',   min:0.5, max:50, step:0.5, val:2},
+    {key:'velocity', label:'v m/s',   labelAr:'السرعة',   min:0,   max:30, step:1,   val:3}
+  ],
+  out: {label:'energy', labelAr:'الطاقة', unit:'J'},
+  calc: function(v){ return 0.5 * v.mass * v.velocity * v.velocity; },
+  sub: function(v, r){ return 'energy = 0.5 × ' + xNum(v.mass) + ' × ' + xNum(v.velocity) + ' × ' + xNum(v.velocity) + ' = ' + r; },
+  lines: [
+    ['#include <iostream>', 'أدوات القراءة والطبع.', ''],
+    ['using namespace std;', 'السطر الشكلي المعتاد.', ''],
+    ['int main()', 'بداية البرنامج.', ''],
+    ['{', 'قوس فتح.', ''],
+    ['float mass, velocity, energy;', '3 صناديق عشرية: الكتلة، السرعة، والطاقة.', ''],
+    ['cout << "Enter mass (kg): ";', 'نطلب الكتلة بالكيلو.', ''],
+    ['cin >> mass;', 'بتتخزن في «mass».', 'in0'],
+    ['cout << "Enter velocity (m/s): ";', 'نطلب السرعة بالمتر في الثانية.', ''],
+    ['cin >> velocity;', 'بتتخزن في «velocity».', 'in1'],
+    ['energy = 0.5 * mass * velocity * velocity;', 'الترس: «velocity * velocity» هي v². الضرب مرتين هو الطريقة الوحيدة في C++ تربّع رقم من غير مكتبة زيادة.', 'gear'],
+    ['cout << "Kinetic Energy = " << energy;', 'نطبع الطاقة بالجول.', 'out'],
+    ['return 0;', 'خلصنا بنجاح.', ''],
+    ['}', 'قفل الدالة.', '']
+  ],
+  mistake: {
+    head: 'التربيع بـ × 2 بدل × نفسه',
+    en: '×2 doubles the number; multiplying by itself squares it.',
+    wrong: 'energy = 0.5 * mass * velocity * 2;',
+    wrongCalc: function(v){ return 0.5 * v.mass * (v.velocity * 2); },
+    why: '«× 2» بتضاعف الرقم، مش بتربّعه. عند سرعة 10: «10 × 2 = 20» لكن «10 × 10 = 100». الفرق بيبقى ضخم عند السرعات الكبيرة، وده اللي بيميّز الطاقة عن الزخم.',
+    right: 'energy = 0.5 * mass * velocity * velocity;'
+  }
+});
+
+</script>
+<script>
+/* Explainer renderer: one machine, six programs. */
+(function(){
+  var HOST = document.getElementById('paneE');
+  if (!HOST) return;
+  var XP = window.XP || [];
+  var ST = [];          // per-program state {v:{}, walk:{i,timer}}
+  var XESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return XESC[c]; }); }
+  function rich(s){ return esc(s).replace(/«([^»]+)»/g, function(_, t){ return '<code>' + t + '</code>'; }); }
+  function el(id){ return document.getElementById(id); }
+  function xNum(x){
+    if (!isFinite(x)) return '—';
+    var s = (Math.round(x * 100) / 100).toFixed(2);
+    s = s.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    return s;
+  }
+  function gearSVG(i){
+    var teeth = '', k;
+    for (k = 0; k < 8; k++){
+      teeth += '<rect x="34" y="1.5" width="6" height="12" rx="2" fill="url(#xgr' + i + ')" transform="rotate(' + (k * 45) + ' 37 37)"/>';
+    }
+    return '<svg viewBox="0 0 74 74" aria-hidden="true" focusable="false"><defs>' +
+      '<linearGradient id="xgr' + i + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#6fe3ef"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' +
+      '<g class="spin">' + teeth +
+      '<circle cx="37" cy="37" r="26.5" fill="none" stroke="url(#xgr' + i + ')" stroke-width="2" opacity=".5"/>' +
+      '<circle cx="37" cy="37" r="31" fill="none" stroke="#6fe3ef" stroke-width="1" opacity=".22" stroke-dasharray="3 7"/></g></svg>';
+  }
+
+  var FORM = [
+    'area = 0.5 × base × height',
+    'volume = 3.14 × r × r × h',
+    'fahrenheit = C × 9/5 + 32',
+    'interest = P × R × T / 100',
+    'total = price × quantity × 1.14',
+    'energy = 0.5 × m × v × v'
+  ];
+
+  /* ---------- intro card ---------- */
+  var map = '', k, p;
+  for (k = 0; k < XP.length; k++){
+    p = XP[k];
+    var ins = [];
+    for (var j = 0; j < p.inputs.length; j++) ins.push(p.inputs[j].labelAr);
+    map += '<div class="x-maprow"><div class="b">' + p.n + '</div><div>' +
+      '<div class="nm">' + esc(p.titleAr) + '</div>' +
+      '<div class="fx">' + esc(FORM[k] || '') + '</div>' +
+      '<div class="in">المدخلات: ' + esc(ins.join(' · ')) + ' &nbsp;→&nbsp; ' + esc(p.out.labelAr) + '</div>' +
+      '</div></div>';
+  }
+
+  function initialVals(p){
+    var v = {};
+    for (var i = 0; i < p.inputs.length; i++) v[p.inputs[i].key] = p.inputs[i].val;
+    return v;
+  }
+
+  var h = [];
+  h.push('<div class="card x-head rv">');
+  h.push('<div class="kicker">C++ &middot; how it works</div>');
+  h.push('<p class="x-h">ستة برامج، ماكينة واحدة</p>');
+  h.push('<p class="x-sub">كل برنامج من الستة بيعمل نفس التلات خطوات بالظبط: ياخد الأرقام، يعوّض في القانون، يطبع الناتج. اللي بيتغير بين برنامج وبرنامج هو القانون بس. لو فهمت الماكينة دي مرة واحدة، الستة كلهم بيبقوا حاجة واحدة.</p>');
+  h.push('<p class="x-en">Six programs, one machine: read the numbers, substitute into the formula, print the result. Only the formula changes.</p>');
+  h.push('<div class="x-steps">');
+  h.push('<div class="x-step"><div class="n">1 &middot; in</div><div class="k">cin &gt;&gt;</div>' +
+    '<div class="t">بناخد الأرقام من المستخدم ونحطها في صناديق (variables). كل رقم في صندوقه.</div></div>');
+  h.push('<div class="x-step"><div class="n">2 &middot; formula</div><div class="k">area = ...</div>' +
+    '<div class="t">الترس: بنعوّض الأرقام في القانون ونحفظ الناتج في صندوق جديد. مفيش طباعة هنا.</div></div>');
+  h.push('<div class="x-step"><div class="n">3 &middot; out</div><div class="k">cout &lt;&lt;</div>' +
+    '<div class="t">بنطبع الناتج على الشاشة. ده آخر حاجة بتحصل في البرنامج.</div></div>');
+  h.push('</div>');
+  h.push('<div class="x-arrows"><div class="cap">خد بالك من الأسهم، دول أكتر حاجة بتلخبط المبتدئ</div>' +
+    '<div class="row"><b>cin &gt;&gt; x</b><span>السهم بيشاور ناحية الصندوق: الرقم داخل جوّه المتغير.</span></div>' +
+    '<div class="row"><b>cout &lt;&lt; x</b><span>السهم بيطلع من البرنامج: الرقم خارج على الشاشة.</span></div></div>');
+  h.push('<div class="x-map"><div class="cap">الستة على بعض &middot; the six at a glance</div>' + map + '</div>');
+  h.push('<p class="x-tip">تحت كل برنامج هتلاقي ماكينة زي اللي فوق: <b>سلايدر</b> تسحب بيه الأرقام وتشوف الناتج بيتغير، ' +
+    '<b>كود</b> بيتلوّن سطر سطر وكل سطر ليه شرح بالعربي، و<b>الغلطة الشهيرة</b> اللي بتوقّع أغلب الناس في الامتحان.</p>');
+  h.push('</div>');
+
+  /* ---------- program cards ---------- */
+  for (k = 0; k < XP.length; k++){
+    p = XP[k];
+    h.push('<div class="card x-card" id="xcard' + k + '">');
+    h.push('<div class="x-top"><div class="x-badge">' + p.n + '</div><div class="x-tt">' +
+      '<div class="x-t1">' + esc(p.titleAr) + '</div>' +
+      '<div class="x-t2">' + esc(p.title) + ' &middot; program ' + p.n + '</div></div></div>');
+    h.push('<p class="x-idea">' + rich(p.ideaAr) + '</p>');
+    h.push('<p class="x-ideaEn">' + esc(p.ideaEn) + '</p>');
+
+    /* machine */
+    h.push('<div class="x-machine" id="xm' + k + '"><div class="x-grid">');
+    h.push('<div class="x-ins">');
+    for (var i = 0; i < p.inputs.length; i++){
+      var inp = p.inputs[i];
+      h.push('<div class="x-chip" data-mc="' + k + '" data-ck="' + inp.key + '" style="animation-delay:' + (i * 90) + 'ms">' +
+        '<div class="l">' + esc(inp.label) + '</div><div class="v">' + xNum(inp.val) + '</div></div>');
+    }
+    h.push('</div>');
+    h.push('<div class="x-flow"></div>');
+    h.push('<div class="x-gearwrap">' + gearSVG(k) + '<div class="core">' + esc(p.gear) + '</div></div>');
+    h.push('<div class="x-flow g"></div>');
+    h.push('<div class="x-out" data-mc="' + k + '"><div class="l">' + esc(p.out.label) + '</div>' +
+      '<div class="v">—</div>' + (p.out.unit ? '<div class="u">' + esc(p.out.unit) + '</div>' : '') + '</div>');
+    h.push('</div>');
+    h.push('<div class="x-legend"><span>الأرقام بتدخل، الترس بيحسب، الناتج بيطلع</span><span>inputs &rarr; formula &rarr; result</span></div>');
+    h.push('</div>');
+
+    /* sliders */
+    h.push('<div class="x-sliders">');
+    for (i = 0; i < p.inputs.length; i++){
+      inp = p.inputs[i];
+      h.push('<div class="x-srow"><div class="x-slab">' +
+        '<span class="nm">' + esc(inp.labelAr) + ' <span>' + esc(inp.label) + '</span></span>' +
+        '<span class="val" data-sv="' + k + '-' + inp.key + '">' + xNum(inp.val) + '</span></div>' +
+        '<input type="range" class="x-range" data-mi="' + k + '" data-ik="' + inp.key + '" ' +
+        'min="' + inp.min + '" max="' + inp.max + '" step="' + inp.step + '" value="' + inp.val + '" ' +
+        'aria-label="' + esc(inp.labelAr + ' ' + inp.label) + '"></div>');
+    }
+    h.push('</div>');
+    h.push('<div class="x-sub" data-sub="' + k + '">—</div>');
+
+    /* code walkthrough */
+    h.push('<div class="x-codewrap">');
+    h.push('<div class="x-code" data-code="' + k + '">');
+    for (i = 0; i < p.lines.length; i++){
+      h.push('<div class="x-line" data-li="' + i + '" data-mc="' + k + '">' +
+        '<span class="ln">' + (i + 1) + '</span><code>' + esc(p.lines[i][0]) + '</code></div>');
+    }
+    h.push('</div>');
+    h.push('<div class="x-note" data-note="' + k + '" aria-live="polite">' +
+      '<div class="who">اضغط على أي سطر</div><p class="say">كل سطر ليه شرح بالعربي. اضغط عليه، أو شغّل الكود سطر سطر.</p></div>');
+    h.push('<div class="x-ctrls"><button type="button" class="btn ghostbtn small" data-xplay="' + k + '">' +
+      '&#9654; شغّل الكود سطر سطر</button></div>');
+    h.push('</div>');
+
+    /* mistake */
+    h.push('<div class="x-mist"><div class="h"><span class="dot"></span><span>الغلطة الشهيرة &middot; ' + esc(p.mistake.head) + '</span></div>');
+    h.push('<p class="en">' + esc(p.mistake.en || '') + '</p>');
+    h.push('<p class="txt">' + rich(p.mistake.why) + '</p>');
+    h.push('<div class="x-mrow bad"><span class="tag">الغلط</span><code>' + esc(p.mistake.wrong) + '</code></div>');
+    h.push('<div class="x-mrow good"><span class="tag">الصح</span><code>' + esc(p.mistake.right) + '</code></div>');
+    h.push('<div class="num" data-mnum="' + k + '"><span>غلط: —</span><span class="ok">صح: —</span></div>');
+    h.push('</div>');
+
+    h.push('</div>');
+  }
+
+  h.push('<div class="x-xfoot">الستة كلهم نفس الهيكل: <b>main</b>، صناديق، <b>cin</b> لكل رقم، سطر واحد للقانون، <b>cout</b> للناتج، <b>return 0</b>. ' +
+    'لو نسيت برنامج في الامتحان، افتكر الماكينة: داخِل، ترس، خارج. والباقي تفاصيل.</div>');
+
+  HOST.innerHTML = h.join('');
+
+  /* ---------- state + wiring ---------- */
+  for (k = 0; k < XP.length; k++){
+    ST[k] = { v: initialVals(XP[k]), walk: { i: -1, timer: null } };
+  }
+
+  function setPct(range){
+    var mn = parseFloat(range.min), mx = parseFloat(range.max), v = parseFloat(range.value);
+    var pct = mx > mn ? ((v - mn) / (mx - mn)) * 100 : 0;
+    range.style.setProperty('--p', pct + '%');
+  }
+
+  function kick(m){
+    m.classList.remove('kick');
+    void m.offsetWidth;
+    m.classList.add('kick');
+  }
+
+  function update(mi){
+    var p = XP[mi], st = ST[mi], i, inp, v = st.v;
+    var r = p.calc(v), rt = xNum(r);
+    var out = HOST.querySelector('.x-out[data-mc="' + mi + '"] .v');
+    if (out) out.textContent = rt;
+    for (i = 0; i < p.inputs.length; i++){
+      inp = p.inputs[i];
+      var chip = HOST.querySelector('.x-chip[data-mc="' + mi + '"][data-ck="' + inp.key + '"] .v');
+      if (chip) chip.textContent = xNum(v[inp.key]);
+      var sv = HOST.querySelector('[data-sv="' + mi + '-' + inp.key + '"]');
+      if (sv) sv.textContent = xNum(v[inp.key]);
+    }
+    var sub = HOST.querySelector('[data-sub="' + mi + '"]');
+    if (sub) sub.innerHTML = '<b>' + esc(p.sub(v, rt)) + '</b>';
+    var mn = HOST.querySelector('[data-mnum="' + mi + '"]');
+    if (mn){
+      var wv = p.mistake.wrongCalc(v);
+      var same = Math.abs(wv - r) < 1e-9;
+      mn.innerHTML = '<span>غلط: ' + esc(xNum(wv)) + '</span><span class="ok">صح: ' + esc(rt) + '</span>' +
+        (same ? '<span class="hint">الفرق بيبان لما الرقم فيه كسر: جرّب 2.5</span>' : '');
+    }
+  }
+
+  function pulsePart(mi, part){
+    if (!part) return;
+    var m = el('xm' + mi);
+    if (!m) return;
+    if (part === 'gear'){ kick(m); return; }
+    if (part === 'out'){
+      var o = m.querySelector('.x-out');
+      if (o){
+        o.style.animation = 'none';
+        void o.offsetWidth;
+        o.style.animation = 'xOutPop .5s cubic-bezier(.22,.61,.36,1) both';
+      }
+      return;
+    }
+    if (part.indexOf('in') === 0){
+      var idx = parseInt(part.slice(2), 10);
+      var inp = XP[mi].inputs[idx];
+      if (!inp) return;
+      var chip = m.querySelector('.x-chip[data-ck="' + inp.key + '"]');
+      if (!chip) return;
+      chip.style.animation = 'none';
+      void chip.offsetWidth;
+      chip.style.animation = 'xChipIn .45s cubic-bezier(.22,.61,.36,1) both';
+    }
+  }
+
+  function showLine(mi, idx){
+    var p = XP[mi], st = ST[mi], i;
+    var code = HOST.querySelector('[data-code="' + mi + '"]');
+    if (!code) return;
+    var lines = code.querySelectorAll('.x-line');
+    for (i = 0; i < lines.length; i++){
+      lines[i].classList.remove('on');
+      if (i < idx) lines[i].classList.add('done');
+      else lines[i].classList.remove('done');
+    }
+    if (idx >= 0 && idx < lines.length) lines[idx].classList.add('on');
+    st.walk.i = idx;
+    var note = HOST.querySelector('[data-note="' + mi + '"]');
+    if (!note) return;
+    if (idx < 0 || idx >= p.lines.length){
+      note.innerHTML = '<div class="who">اضغط على أي سطر</div><p class="say">كل سطر ليه شرح بالعربي. اضغط عليه، أو شغّل الكود سطر سطر.</p>';
+      return;
+    }
+    var L = p.lines[idx];
+    note.innerHTML = '<div class="who">سطر ' + (idx + 1) + ' من ' + p.lines.length + '</div>' +
+      '<p class="say">' + rich(L[1]) + '</p>';
+    pulsePart(mi, L[2]);
+  }
+
+  function stopWalk(mi){
+    var st = ST[mi];
+    if (st.walk.timer){ clearInterval(st.walk.timer); st.walk.timer = null; }
+    var btn = HOST.querySelector('[data-xplay="' + mi + '"]');
+    if (btn) btn.innerHTML = '&#9654; شغّل الكود سطر سطر';
+  }
+
+  function playWalk(mi){
+    var p = XP[mi], st = ST[mi];
+    stopWalk(mi);
+    var idx = (st.walk.i >= p.lines.length - 1) ? 0 : st.walk.i + 1;
+    showLine(mi, idx);
+    var btn = HOST.querySelector('[data-xplay="' + mi + '"]');
+    if (btn) btn.innerHTML = '&#10074;&#10074; وقف';
+    st.walk.timer = setInterval(function(){
+      idx++;
+      if (idx >= p.lines.length){ stopWalk(mi); return; }
+      showLine(mi, idx);
+    }, 1600);
+  }
+
+  /* sliders */
+  var ranges = HOST.querySelectorAll('.x-range');
+  for (k = 0; k < ranges.length; k++){
+    setPct(ranges[k]);
+    ranges[k].addEventListener('input', function(){
+      var mi = parseInt(this.getAttribute('data-mi'), 10);
+      var key = this.getAttribute('data-ik');
+      setPct(this);
+      ST[mi].v[key] = parseFloat(this.value);
+      update(mi);
+      kick(el('xm' + mi));
+    });
+  }
+
+  /* click handling inside the explainer */
+  HOST.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentNode;
+    while (t && t.nodeType === 1 && t !== HOST){
+      var li = t.getAttribute('data-li');
+      if (li !== null && li !== ''){
+        var mi = parseInt(t.getAttribute('data-mc'), 10);
+        stopWalk(mi);
+        showLine(mi, parseInt(li, 10));
+        return;
+      }
+      var pl = t.getAttribute('data-xplay');
+      if (pl !== null && pl !== ''){
+        var m2 = parseInt(pl, 10);
+        if (ST[m2].walk.timer) stopWalk(m2); else playWalk(m2);
+        return;
+      }
+      t = t.parentNode;
+    }
+  }, false);
+
+  /* first paint + machine run when visible */
+  for (k = 0; k < XP.length; k++) update(k);
+
+  function runMachine(m){
+    m.classList.add('run');
+  }
+  var machines = HOST.querySelectorAll('.x-machine');
+  if (window.IntersectionObserver){
+    var io = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++){
+        if (entries[i].isIntersecting){ runMachine(entries[i].target); io.unobserve(entries[i].target); }
+      }
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.15});
+    for (k = 0; k < machines.length; k++) io.observe(machines[k]);
+  } else {
+    for (k = 0; k < machines.length; k++) runMachine(machines[k]);
+  }
+
+  /* bridge: a hint at the top of the C++ tab pointing here */
+  (function(){
+    var pp = document.getElementById('paneP');
+    if (!pp) return;
+    var d = document.createElement('div');
+    d.className = 'x-bridge';
+    d.innerHTML = '<span>مش فاهم برنامج من دول؟</span>' +
+      '<button type="button" class="x-link" data-tab="e">افتح تاب اشرحلي</button>' +
+      '<span class="x-bridge-note">كل برنامج مشروح بالعربي: ماكينة، سلايدر، وكود سطر سطر.</span>';
+    pp.insertBefore(d, pp.firstChild);
+  })();
+
+  /* deep link: index.html#explain opens this tab */
+  try {
+    if ((location.hash || '').toLowerCase().replace(/^#/, '') === 'explain'){
+      var tb = document.querySelector('[data-tab="e"]');
+      if (tb) tb.click();
+    }
+  } catch (e) {}
+})();
+
 </script>
 </body>
 </html>
