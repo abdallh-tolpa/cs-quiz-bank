@@ -13,18 +13,56 @@ html,body{margin:0;padding:0}
 html{background-color:#070c18}
 body{
   background-color:#070c18;
-  background-image:
-    radial-gradient(circle at 12% -8%,rgba(111,227,239,.10) 0%,rgba(111,227,239,0) 52%),
-    radial-gradient(circle at 94% 4%,rgba(167,139,250,.12) 0%,rgba(167,139,250,0) 56%),
-    radial-gradient(circle at 50% 106%,rgba(95,227,176,.07) 0%,rgba(95,227,176,0) 58%);
-  background-repeat:no-repeat;
   color:#dbe6f5;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:16px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-.wrap{max-width:640px;margin:0 auto;padding:20px 14px 44px}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:20px 14px 44px}
+
+/* ===== Living background: slow soft light, no repaint while scrolling ===== */
+.bg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;
+  background-color:#070c18;contain:layout style paint;
+  -webkit-transform:translateZ(0);transform:translateZ(0)}
+.bg .ly{position:absolute;pointer-events:none;will-change:transform;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bg-base{left:0;top:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(58vmax 58vmax at 8% -8%,rgba(111,227,239,.08),rgba(111,227,239,0) 62%),
+    radial-gradient(54vmax 54vmax at 98% 0%,rgba(167,139,250,.10),rgba(167,139,250,0) 64%),
+    radial-gradient(70vmax 70vmax at 50% 108%,rgba(95,227,176,.09),rgba(95,227,176,0) 66%)}
+.blob{width:68vmax;height:68vmax;border-radius:50%}
+.blob.b1{left:-34vmax;top:-46vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(111,227,239,.13) 0%,rgba(111,227,239,.055) 42%,rgba(111,227,239,0) 74%);
+  animation:bDrift1 62s ease-in-out infinite alternate,bPulse1 14s ease-in-out infinite}
+.blob.b2{right:-28vmax;top:-38vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(167,139,250,.18) 0%,rgba(167,139,250,.07) 38%,rgba(167,139,250,0) 70%);
+  animation:bDrift2 84s ease-in-out infinite alternate,bPulse2 18s ease-in-out infinite}
+.blob.b3{left:4vmax;bottom:-38vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(95,227,176,.16) 0%,rgba(95,227,176,.06) 40%,rgba(95,227,176,0) 72%);
+  animation:bDrift3 96s ease-in-out infinite alternate,bPulse1 22s ease-in-out infinite}
+.blob.b4{right:-16vmax;bottom:-28vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(255,184,107,.11) 0%,rgba(255,184,107,.04) 40%,rgba(255,184,107,0) 72%);
+  animation:bDrift2 112s ease-in-out infinite alternate,bPulse2 26s ease-in-out infinite}
+.bg-dust{left:-12%;top:-12%;width:124%;height:124%;opacity:.17;
+  background-image:radial-gradient(circle,rgba(196,234,255,.34) 0 1px,rgba(196,234,255,0) 1.8px);
+  background-size:34px 34px;
+  animation:bDust 120s linear infinite alternate}
+.mote{width:2.5px;height:2.5px;border-radius:50%;background:rgba(200,240,255,.95);opacity:0;
+  animation:bMote 30s linear infinite}
+@keyframes bDrift1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7vmax,4vmax,0) scale(1.14)}100%{transform:translate3d(-4vmax,7vmax,0) scale(.94)}}
+@keyframes bDrift2{0%{transform:translate3d(0,0,0) scale(1.06)}50%{transform:translate3d(-6vmax,4vmax,0) scale(.92)}100%{transform:translate3d(4vmax,7vmax,0) scale(1.12)}}
+@keyframes bDrift3{0%{transform:translate3d(0,0,0) scale(.96)}50%{transform:translate3d(5vmax,-6vmax,0) scale(1.12)}100%{transform:translate3d(-6vmax,-3vmax,0) scale(1)}}
+@keyframes bPulse1{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes bPulse2{0%,100%{opacity:1}50%{opacity:.78}}
+@keyframes bDust{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-27px,-27px,0)}}
+@keyframes bMote{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:.30}55%{opacity:.18}100%{transform:translate3d(1.4vmax,-90px,0);opacity:0}}
+.bg.paused .ly,.bg.paused .mote{animation-play-state:paused !important}
+@media (prefers-reduced-motion: reduce){
+  .bg .ly,.mote{animation:none !important}
+  .mote{display:none}
+}
 
 .kicker{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f93ad;font-weight:700}
 h1{font-size:27px;line-height:1.15;margin:6px 0 0;font-weight:800;letter-spacing:-.01em;color:#eaf2ff}
@@ -495,6 +533,23 @@ pre.code{
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <div class="ly bg-base"></div>
+  <div class="ly blob b1"></div>
+  <div class="ly blob b2"></div>
+  <div class="ly blob b3"></div>
+  <div class="ly blob b4"></div>
+  <div class="ly bg-dust"></div>
+  <i class="ly mote" style="left:32.1vw;top:16.2vh;animation-duration:37.7s;animation-delay:-2.9s"></i>
+  <i class="ly mote" style="left:51.2vw;top:36.4vh;animation-duration:27.0s;animation-delay:-20.3s"></i>
+  <i class="ly mote" style="left:6.4vw;top:42.8vh;animation-duration:27.3s;animation-delay:-3.6s"></i>
+  <i class="ly mote" style="left:41.2vw;top:79.7vh;animation-duration:28.2s;animation-delay:-8.9s"></i>
+  <i class="ly mote" style="left:59.5vw;top:91.1vh;animation-duration:36.4s;animation-delay:-15.9s"></i>
+  <i class="ly mote" style="left:90.9vw;top:6.4vh;animation-duration:41.5s;animation-delay:-11.6s"></i>
+  <i class="ly mote" style="left:16.0vw;top:13.1vh;animation-duration:31.6s;animation-delay:-32.6s"></i>
+  <i class="ly mote" style="left:19.3vw;top:56.7vh;animation-duration:37.5s;animation-delay:-14.9s"></i>
+  <i class="ly mote" style="left:52.3vw;top:7.9vh;animation-duration:27.1s;animation-delay:-8.2s"></i>
+</div>
 <div class="wrap">
 
   <div class="hero">
@@ -1414,6 +1469,18 @@ window.XP.push(
   } catch (e) {}
 })();
 
+</script>
+<script>
+(function(){
+  var bg = document.querySelector('.bg');
+  if (!bg || !bg.classList) return;
+  function sync(){
+    if (document.hidden) bg.classList.add('paused'); else bg.classList.remove('paused');
+  }
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();
 </script>
 </body>
 </html>
