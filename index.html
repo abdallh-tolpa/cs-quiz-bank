@@ -1544,7 +1544,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
      Some browsers only hand out the gesture on touchend or click, so this keeps
      trying on every gesture until one of them actually plays. */
   function soundUnlock(){
-    if (soundPrimed || soundPriming) return;
+    if (soundPrimed || soundPriming || soundDone) return;
     var a = soundElGet();
     if (a && typeof a.play === 'function'){
       try {
@@ -1624,7 +1624,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   /* unlock on the first tap or key anywhere: that is what makes the later
      play() legal on iOS, and it warms Android's decoder */
   (function bindSoundUnlock(){
-    var events = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown'], k, a;
+    var events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'], k, a;
     for (k = 0; k < events.length; k++){
       try { document.addEventListener(events[k], soundUnlock, { capture: true, passive: true }); }
       catch (err) { document.addEventListener(events[k], soundUnlock, false); }
