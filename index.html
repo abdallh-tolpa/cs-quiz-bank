@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#070c18">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 
 <meta name="color-scheme" content="dark">
 <script>
@@ -19,6 +22,32 @@
   document.documentElement.setAttribute("data-theme", t);
   var cs = document.querySelector("meta[name=color-scheme]");
   if (cs) cs.setAttribute("content", t === "light" ? "light" : "dark");
+})();
+</script>
+<script>
+/* build guard: GitHub Pages serves this page with cache-control max-age=600, so a
+   phone can open the link and still get the previous build out of its own cache.
+   The page asks for v.txt with no caching; when the deployed build is not the one
+   running here, it reloads once onto a URL that the old cache entry cannot answer.
+   One reload per build per tab, so it can never loop. */
+var CSQ_BUILD = '3';
+(function(){
+  if (typeof fetch !== 'function') return;
+  function check(){
+    var key = 'csq-reload-' + CSQ_BUILD;
+    fetch('v.txt?t=' + (new Date()).getTime(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(txt){
+        var live = String(txt || '').replace(/[^0-9A-Za-z.\-]/g, '');
+        if (!live || live === CSQ_BUILD) return;
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+        try { location.replace(location.pathname + '?v=' + encodeURIComponent(live)); } catch (e) {}
+      }, function(){});
+  }
+  function when(){ setTimeout(check, 250); }
+  if (document.readyState === 'complete') when();
+  else window.addEventListener('load', when);
+  window.addEventListener('pageshow', function(e){ if (e.persisted) when(); });
 })();
 </script>
 <title>بنك أسئلة CS</title>
@@ -1233,8 +1262,10 @@ pre.code{
 </div>
 
 <!-- finish sound: his voice note, served as a real file (audio/finish.m4a, bytes unchanged).
-     Played once, only when the last answer opens the score screen. -->
-<audio id="finishSound" preload="auto" playsinline webkit-playsinline src="audio/finish.m4a"></audio>
+     The ?v= stamp is the cache buster: a phone still holding an older copy of the file
+     asks for a different URL, so it gets these bytes. Played once each time the score
+     screen opens, by any route. -->
+<audio id="finishSound" preload="auto" playsinline webkit-playsinline src="audio/finish.m4a?v=3"></audio>
 <script>
 var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you can touch are called:","ar":"الأجزاء المادية التي يمكنك لمسها في الكمبيوتر تسمى:","code":"","opts":["Hardware","Software","Data","Information"],"correct":0},{"n":2,"en":"Which of the following is an input device?","ar":"أي مما يلي يُعد وحدة إدخال (input device)؟","code":"","opts":["Printer","Microphone","Monitor","Speakers"],"correct":1},{"n":3,"en":"Which of the following is an output device?","ar":"أي مما يلي يُعد وحدة إخراج (output device)؟","code":"","opts":["Keyboard","Mouse","Printer","Scanner"],"correct":2},{"n":4,"en":"Which part is called the brain of the computer?","ar":"أي جزء يُسمى عقل الكمبيوتر (brain)؟","code":"","opts":["CPU","RAM","Monitor","Keyboard"],"correct":0},{"n":5,"en":"RAM is:","ar":"ذاكرة RAM هي:","code":"","opts":["A non-volatile memory that keeps data permanently","An output device","A volatile memory that loses its data when the power is turned off","A type of optical disc"],"correct":2},{"n":6,"en":"One byte is equal to:","ar":"البايت (byte) الواحد يساوي:","code":"","opts":["4 bits","8 bits","16 bits","1,024 bits"],"correct":1},{"n":7,"en":"One kilobyte (KB) is equal to:","ar":"الكيلوبايت (KB) الواحد يساوي:","code":"","opts":["1,000 bytes","512 bytes","1,024 bytes","8 bytes"],"correct":2},{"n":8,"en":"Which of the following is an operating system?","ar":"أي مما يلي يُعد نظام تشغيل (operating system)؟","code":"","opts":["Windows","Scanner","Mouse","RAM"],"correct":0},{"n":9,"en":"A program that can damage files or the hard disk is called a:","ar":"البرنامج الذي يُتلف الملفات أو الهارد ديسك يسمى:","code":"","opts":["Virus","Antivirus","Firewall","Backup"],"correct":0},{"n":10,"en":"A network that links computers in different cities or countries is called a:","ar":"الشبكة التي تربط أجهزة في مدن أو دول مختلفة تسمى:","code":"","opts":["LAN","WWW","Backup","WAN"],"correct":3},{"n":11,"en":"Copying your computer files onto a separate storage device is called:","ar":"نسخ ملفاتك على جهاز تخزين منفصل يسمى:","code":"","opts":["Backup","Format","Freeware","Shareware"],"correct":0},{"n":12,"en":"Which device works as both an input device and an output device?","ar":"أي جهاز يعمل كوحدة إدخال وإخراج في نفس الوقت؟","code":"","opts":["Keyboard","Printer","Scanner","Touchscreen"],"correct":3},{"n":13,"en":"Which of the following is an example of secondary memory (storage device)?","ar":"أي مما يلي مثال على الذاكرة الثانوية (secondary memory)؟","code":"","opts":["USB flash drive","RAM","Monitor","Mouse"],"correct":0},{"n":14,"en":"Software that you can try for free for a trial period, but must pay for if you want to keep it, is called:","ar":"برنامج تجربه مجانًا لفترة تجريبية ثم تدفع للاستمرار فيه يسمى:","code":"","opts":["Freeware","Shareware","Backup","Antivirus"],"correct":1},{"n":15,"en":"The base of the binary number system is:","ar":"أساس (base) نظام الأعداد الثنائي هو:","code":"","opts":["8","10","16","2"],"correct":3},{"n":16,"en":"Which digits are used in the octal number system?","ar":"أي أرقام تُستخدم في النظام الثماني (octal)؟","code":"","opts":["0 and 1","0 to 9","0 to 9 and A to F","0 to 7"],"correct":3},{"n":17,"en":"In the hexadecimal system, the letter F represents the decimal value:","ar":"في النظام الست عشري، الحرف F يمثل القيمة العشرية:","code":"","opts":["16","15","14","10"],"correct":1},{"n":18,"en":"?How many binary bits are represented by one octal digit","ar":"كم بتًا ثنائيًا يمثل رقم ثماني واحد؟","code":"","opts":["2 bits","4 bits","8 bits","3 bits"],"correct":3},{"n":19,"en":"(1110110)2 = (?)10","ar":"حوّل من النظام الثنائي إلى العشري.","code":"","opts":["116","120","118","110"],"correct":2},{"n":20,"en":"(47)8 = (?)10","ar":"حوّل من النظام الثماني إلى العشري.","code":"","opts":["47","31","35","39"],"correct":3},{"n":21,"en":"(2F)16 = (?)10","ar":"حوّل من النظام الست عشري إلى العشري.","code":"","opts":["45","57","47","33"],"correct":2},{"n":22,"en":"(326)10 = (?)2","ar":"حوّل من النظام العشري إلى الثنائي.","code":"","opts":["101000101","100100110","110000110","101000110"],"correct":3},{"n":23,"en":"(0.375)10 = (?)2","ar":"حوّل الكسر العشري إلى النظام الثنائي.","code":"","opts":["0.011","0.101","0.110","0.111"],"correct":0},{"n":24,"en":"(101.1)2 = (?)8","ar":"حوّل من النظام الثنائي إلى الثماني.","code":"","opts":["5.1","4.5","5.4","6.4"],"correct":2},{"n":25,"en":"(1010.11)2 = (?)16","ar":"حوّل من النظام الثنائي إلى الست عشري.","code":"","opts":["A.3","5.C","A.C","C.A"],"correct":2},{"n":26,"en":"(1011)2 + (1101)2 = (?)2","ar":"اجمع العددين في النظام الثنائي.","code":"","opts":["10110","11010","11000","10100"],"correct":2},{"n":27,"en":"(1011)2 − (110)2 = (?)2","ar":"اطرح العدد الثاني من الأول في النظام الثنائي.","code":"","opts":["101","111","100","110"],"correct":0},{"n":28,"en":"(5A)16 + (27)16 = (?)16","ar":"اجمع العددين في النظام الست عشري.","code":"","opts":["7F","81","91","8F"],"correct":1},{"n":29,"en":"(125)8 = (?)10","ar":"حوّل من النظام الثماني إلى العشري.","code":"","opts":["95","85","75","125"],"correct":1},{"n":30,"en":"(A9)16 = (?)10","ar":"حوّل من النظام الست عشري إلى العشري.","code":"","opts":["159","169","179","109"],"correct":1},{"n":31,"en":"(101)2 × (11)2 = (?)2","ar":"اضرب العددين في النظام الثنائي.","code":"","opts":["1101","1011","1111","111"],"correct":2},{"n":32,"en":"What is the correct order of the steps to solve a problem on the computer?","ar":"ما الترتيب الصحيح لخطوات حل مسألة على الكمبيوتر؟","code":"","opts":["Write an algorithm, analyze the problem, draw a flowchart, convert it to a program, run and test","Analyze the problem, write an algorithm, draw a flowchart, convert it to a program, run and test","Draw a flowchart, analyze the problem, write an algorithm, run and test, convert it to a program","Analyze the problem, convert it to a program, write an algorithm, draw a flowchart, run and test"],"correct":1},{"n":33,"en":"An algorithm is:","ar":"الخوارزمية (algorithm) هي:","code":"","opts":["A graphical drawing made of shapes","A set of steps arranged to solve a specific problem","A type of computer hardware","A programming language"],"correct":1},{"n":34,"en":"A flowchart is:","ar":"المخطط الانسيابي (flowchart) هو:","code":"","opts":["A graphical representation of the sequence of operations in a program","A list of computer viruses","A type of memory","A kind of operating system"],"correct":0},{"n":35,"en":"In a flowchart, the oval shape is used to show:","ar":"في المخطط الانسيابي، الشكل البيضاوي يُستخدم لتمثيل:","code":"","opts":["A decision","Input and output of data","The start and the end of the program","A loop"],"correct":2},{"n":36,"en":"In a flowchart, the parallelogram shape is used for:","ar":"في المخطط الانسيابي، الشكل المتوازي الأضلاع يُستخدم لـ:","code":"","opts":["Start and end","A decision","Processing and storing values","Input and output of data"],"correct":3},{"n":37,"en":"In a flowchart, the diamond shape is used for:","ar":"في المخطط الانسيابي، شكل المعين يُستخدم لـ:","code":"","opts":["A decision (if statement)","Input and output of data","Start and end","Processing and storing values"],"correct":0},{"n":38,"en":"The operator % in a flowchart means:","ar":"المعامل ‎%‎ في المخطط الانسيابي يعني:","code":"","opts":["Division","Power","Multiplication","Remainder"],"correct":3},{"n":39,"en":"The Boolean operator AND means:","ar":"المعامل المنطقي AND يعني:","code":"","opts":["Only one condition must be true","The condition must be false","No condition is checked","All the conditions must be true"],"correct":3},{"n":40,"en":"In a flowchart, the rectangle shape is used for:","ar":"في المخطط الانسيابي، الشكل المستطيل يُستخدم لـ:","code":"","opts":["Processing and storing values","Start and end","A decision","Input and output of data"],"correct":0},{"n":41,"en":"In flowcharts, the relational operator != means:","ar":"في المخططات الانسيابية، المعامل ‎!=‎ يعني:","code":"","opts":["Equal to","Less than or equal to","Greater than or equal to","Not equal to"],"correct":3},{"n":42,"en":"In a flowchart, the hexagon shape is used for:","ar":"في المخطط الانسيابي، الشكل السداسي يُستخدم لـ:","code":"","opts":["Start and end","A decision","Looping and counters","Input and output of data"],"correct":2},{"n":43,"en":"In a flowchart, the flowline (arrow) is used to:","ar":"في المخطط الانسيابي، خط السير (السهم) يُستخدم لـ:","code":"","opts":["Store values","Make a decision","Show the order of the operations","Display the results"],"correct":2},{"n":44,"en":"The Boolean operator OR means:","ar":"المعامل المنطقي OR يعني:","code":"","opts":["All the conditions must be true","The condition must be false","No condition is checked","At least one condition must be true"],"correct":3},{"n":45,"en":"In a C++ program, the execution starts from the function:","ar":"في برنامج ‎C++‎ يبدأ التنفيذ من الدالة:","code":"","opts":["cout()","main()","start()","include()"],"correct":1},{"n":46,"en":"Which statement displays the word Hello on the screen?","ar":"أي عبارة تطبع كلمة Hello على الشاشة؟","code":"","opts":["cin >> \"Hello\";","print(\"Hello\");","cout << \"Hello\";","echo \"Hello\";"],"correct":2},{"n":47,"en":"Which header line allows us to use cin and cout?","ar":"أي سطر header يسمح لنا باستخدام cin و cout؟","code":"","opts":["#include <string>","#include <iostream>","using namespace std;","#include <cmath>"],"correct":1},{"n":48,"en":"Which data type is used to store a whole number?","ar":"أي نوع بيانات يُستخدم لتخزين عدد صحيح؟","code":"","opts":["int","string","char","bool"],"correct":0},{"n":49,"en":"Which of the following is a valid variable name?","ar":"أي مما يلي اسم متغير (variable) صحيح؟","code":"","opts":["2age","student name","total$","student_name"],"correct":3},{"n":50,"en":"Every statement in C++ must end with:","ar":"كل عبارة في ‎C++‎ يجب أن تنتهي بـ:","code":"","opts":["A colon :","A semicolon ;","A full stop .","A comma ,"],"correct":1},{"n":51,"en":"Which operator is used with cin to read data from the keyboard?","ar":"أي معامل يُستخدم مع cin لقراءة البيانات من الكيبورد؟","code":"","opts":["<<","==","&&",">>"],"correct":3},{"n":52,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 10, b = 3;       cout << a / b;","opts":["3.33","1","3","0"],"correct":2},{"n":53,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 10, b = 3;       cout << a % b;","opts":["3","0","1","10"],"correct":2},{"n":54,"en":"What is the output of the following code?","ar":"ما ناتج الكود التالي؟","code":"int a = 5;    a += 3;     cout << a;","opts":["8","5","3","15"],"correct":0},{"n":55,"en":"The keyword const is used to declare a variable whose value:","ar":"الكلمة المفتاحية const تُستخدم لتعريف متغير قيمته:","code":"","opts":["Cannot be changed","Is always zero","Is read from the keyboard","Can only store text"],"correct":0},{"n":56,"en":"Which line is a single-line comment in C++?","ar":"أي سطر يُعد تعليقًا (comment) من سطر واحد في ‎C++‎؟","code":"","opts":["** This is a comment","# This is a comment","-- This is a comment","// This is a comment"],"correct":3},{"n":57,"en":"Which data type is used to store the values true or false?","ar":"أي نوع بيانات يُستخدم لتخزين القيم true أو false؟","code":"","opts":["int","bool","char","string"],"correct":1},{"n":58,"en":"Which data type is used to store a single character such as 'A'?","ar":"أي نوع بيانات يُستخدم لتخزين حرف واحد مثل 'A'؟","code":"","opts":["string","char","bool","int"],"correct":1},{"n":59,"en":"Which of the following is used to print on a new line in C++?","ar":"أي مما يلي يُستخدم للطباعة في سطر جديد في ‎C++‎؟","code":"","opts":["endline","endl","newline","nextline"],"correct":1},{"n":60,"en":"What is the value of a after the following code?","ar":"ما قيمة a بعد الكود التالي؟","code":"int a = 5;    a++;","opts":["6","5","4","7"],"correct":0}],"programs":[{"n":1,"title":"Triangle area","en":"Write a C++ program that reads the base and the height of a triangle from the user, calculates its area using the formula Area = 0.5 × base × height, and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ قاعدة المثلث وارتفاعه من المستخدم، ويحسب مساحته بالقانون ‎Area = 0.5 × base × height‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float base, height, area;\n    cout << \"Enter base: \";\n    cin >> base;\n    cout << \"Enter height: \";\n    cin >> height;\n    area = 0.5 * base * height;\n    cout << \"Area of triangle = \" << area;\n    return 0;\n}","test":"Compiled and run with base 10 and height 5 → 25. Works.","why":"float keeps the decimals, so 0.5 × 10 × 5 prints 25 and not 25.0 rounded down. The two cin lines fill base and height before the formula runs."},{"n":2,"title":"Cylinder volume","en":"Write a C++ program that reads the radius and the height of a cylinder, calculates its volume using the formula V = π × r² × h (use π = 3.14), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ نصف قطر الأسطوانة وارتفاعها، ويحسب حجمها بالقانون ‎V = π × r² × h‎ (استخدم ‎π = 3.14‎) ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float radius, height, volume;\n    const float PI = 3.14;\n    cout << \"Enter radius: \";\n    cin >> radius;\n    cout << \"Enter height: \";\n    cin >> height;\n    volume = PI * radius * radius * height;\n    cout << \"Volume of cylinder = \" << volume;\n    return 0;\n}","test":"Compiled and run with radius 2 and height 10 → 125.6. Works.","why":"C++ has no power operator, so r² is written as radius * radius. PI is a const float, which means the compiler stops you if the program ever tries to change it."},{"n":3,"title":"Celsius to Fahrenheit","en":"Write a C++ program that reads a temperature in Celsius, converts it to Fahrenheit using the formula F = (5/9) ( C + 32), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ درجة حرارة بالسيلسيوس ويحوّلها إلى فهرنهايت بالقانون ‎F = (9/5) × C + 32‎ ثم يطبع الناتج.","note":"Correction F = (9/5) × C + 32. Using 9.0 / 5.0 keeps decimal precision.","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float celsius, fahrenheit;\n    cout << \"Enter temperature in Celsius: \";\n    cin >> celsius;\n    fahrenheit = (9.0 / 5.0) * celsius + 32;\n    cout << \"Temperature in Fahrenheit = \" << fahrenheit;\n    return 0;\n}","test":"Compiled and run at 100 → 212, at 0 → 32, at 37 → 98.6. Works.","why":"The decimals in 9.0 / 5.0 matter: 9 / 5 with two ints would give 1, and the conversion would come out wrong. Writing them as floats keeps 1.8."},{"n":4,"title":"Simple interest","en":"Write a C++ program that reads the principal amount (P), the annual interest rate in percent (R), and the time in years (T), calculates the simple interest using the formula I = (P × R × T) / 100, and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ المبلغ الأصلي (P) ونسبة الفائدة السنوية (R) والزمن بالسنوات (T) ويحسب الفائدة البسيطة بالقانون ‎I = (P × R × T) / 100‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float principal, rate, time, interest;\n    cout << \"Enter principal amount: \";\n    cin >> principal;\n    cout << \"Enter rate (%): \";\n    cin >> rate;\n    cout << \"Enter time (years): \";\n    cin >> time;\n    interest = (principal * rate * time) / 100;\n    cout << \"Simple Interest = \" << interest;\n    return 0;\n}","test":"Compiled and run with P 1000, R 5, T 2 → 100. Works.","why":"Three cin reads fill P, R and T, then the whole formula runs in one statement. Dividing by 100 turns the percentage into a fraction, so 5% is used as 0.05."},{"n":5,"title":"Price plus tax","en":"Write a C++ program that reads the price of one item and the quantity purchased, then calculates the total price including a 14% tax using the formula Total = price × quantity × (1 + 0.14), and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ سعر القطعة والكمية المشتراة، ويحسب السعر الإجمالي شاملًا ضريبة ‎14%‎ بالقانون ‎Total = price × quantity × (1 + 0.14)‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float price, total;\n    int quantity;\n    const float TAX = 0.14;\n    cout << \"Enter item price: \";\n    cin >> price;\n    cout << \"Enter quantity: \";\n    cin >> quantity;\n    total = price * quantity * (1 + TAX);\n    cout << \"Total after tax = \" << total;\n    return 0;\n}","test":"Compiled and run with price 10 and quantity 3 → 34.2. Works.","why":"quantity is an int because you buy whole items; price and total are float because money has decimals. (1 + TAX) adds the 14% on top of the price instead of replacing it."},{"n":6,"title":"Kinetic energy","en":"Write a C++ program that reads the mass of an object (in kg) and its velocity (in m/s), calculates its kinetic energy using the formula KE = 0.5 × m × v², and prints the result.","ar":"اكتب برنامج ‎C++‎ يقرأ كتلة الجسم بالكيلوجرام وسرعته بالمتر/ثانية، ويحسب طاقة الحركة بالقانون ‎KE = 0.5 × m × v²‎ ثم يطبع الناتج.","note":"","code":"#include <iostream>\nusing namespace std;\nint main()\n{\n    float mass, velocity, energy;\n    cout << \"Enter mass (kg): \";\n    cin >> mass;\n    cout << \"Enter velocity (m/s): \";\n    cin >> velocity;\n    energy = 0.5 * mass * velocity * velocity;\n    cout << \"Kinetic Energy = \" << energy;\n    return 0;\n}","test":"Compiled and run with mass 2 kg at 3 m/s → 9. Works.","why":"v² is written as velocity * velocity, the same way r² was written in program 2. Keeping every value in float keeps the result exact for the test numbers."}]};
 (function(){
@@ -1265,8 +1296,6 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
 
   var st = { i:0, score:0, answers:new Array(TOTAL), done:0, pulse:-1, shake:-1, shown:0 };
   var gridOpen = false, showingResult = false;
-  /* true when the last question was reached by a jump in the grid: finishing then stays silent */
-  var finishSoundQuiet = false;
   var reduce = false, gen = 0, scoreTimer = null, timerIds = [];
   try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { reduce = false; }
 
@@ -1415,7 +1444,6 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
 
   function next(){
     if (st.i + 1 >= TOTAL){ finish(); return; }
-    finishSoundQuiet = false;
     st.i++;
     renderQ(1); top();
     bumpDeeds();
@@ -1423,7 +1451,6 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
 
   function previous(){
     if (st.i <= 0) return;
-    finishSoundQuiet = false;
     st.i--;
     renderQ(-1); top();
   }
@@ -1474,7 +1501,6 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
       $('qcard').className = 'card';
     }
     var dir = (n > st.i) ? 1 : (n < st.i ? -1 : 0);
-    finishSoundQuiet = (n >= TOTAL - 1);
     st.i = n;
     st.pulse = -1; st.shake = -1;
     renderQ(dir);
@@ -1499,16 +1525,17 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     return out.join('');
   }
 
-  /* ---- finish sound: a real file, played once when the last answer ends the run.
-     Phone browsers will not start a sound that is not tied to a tap, and they
-     fail in different ways: iOS only ever sounds an element that was played
-     once inside an earlier gesture, Android refuses a play() on an element that
-     has nothing loaded yet. So the element is preloaded with the page, unlocked
-     (played muted, then paused) on the first tap anywhere, and played again
-     inside the same tap that opens the score screen. A decoded copy kept in an
-     AudioBuffer is the last resort if the element refuses. Every failure is
-     swallowed: the score screen is already drawn and works either way. ---- */
-  var SOUND_SRC = 'audio/finish.m4a';
+  /* ---- finish sound: a real file, played once every time the score screen opens,
+     whatever route got there. Phone browsers will not start a sound that is not
+     tied to a tap, and they fail in different ways: iOS only ever sounds an element
+     that was played once inside an earlier gesture, Android refuses a play() that
+     lands outside the gesture (for example after waiting for the file to buffer).
+     So the element is preloaded with the page, unlocked (played muted, then paused)
+     on the first tap anywhere, and started inside the same tap that opens the score
+     screen. A decoded copy kept in an AudioBuffer carries it if the element refuses.
+     Every failure is swallowed: the score screen is already drawn and works either
+     way. ---- */
+  var SOUND_SRC = 'audio/finish.m4a?v=3';
   var soundEl = null, soundCtx = null, soundBuf = null, soundBufJob = null;
   var soundPrimed = false, soundPriming = false, soundDone = false, soundBufDone = false;
 
@@ -1553,8 +1580,10 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
         var p = a.play();
         var back = function(ok){
           soundPriming = false;
-          try { a.pause(); a.currentTime = 0; } catch (err) {}
-          if (!soundDone){ try { a.muted = false; } catch (err) {} }
+          if (!soundDone){
+            try { a.pause(); a.currentTime = 0; } catch (err) {}
+            try { a.muted = false; } catch (err) {}
+          }
           if (ok) soundPrimed = true;
         };
         if (p && typeof p.then === 'function') p.then(function(){ back(true); }, function(){ back(false); });
@@ -1589,37 +1618,37 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   function soundElementPlay(){
     var a = soundElGet();
     if (!a || typeof a.play !== 'function'){ soundBufferPlay(); return; }
-    try { a.loop = false; a.muted = false; } catch (err) {}
+    try { a.loop = false; a.muted = false; a.volume = 1; } catch (err) {}
     try { a.currentTime = 0; } catch (err) {}
     var p;
     try { p = a.play(); } catch (err) { soundBufferPlay(); return; }
     if (p && typeof p.then === 'function') p.then(null, function(){ soundBufferPlay(); });
+    /* some Android builds resolve play() and still never start the element; if
+       nothing is audible a moment later, hand it to WebAudio */
+    setTimeout(function(){
+      try { if (a.paused || a.currentTime < 0.05) soundBufferPlay(); } catch (err) {}
+    }, 700);
   }
   function playFinishSound(){
-    if (finishSoundQuiet || soundDone) return;
+    if (soundDone) return;          /* once per finish; reset() clears it */
     soundDone = true;
+    /* The tap that opens the score screen is the gesture, so the element starts
+       inside it right away, buffered or not. Waiting for canplay and playing
+       later puts the call outside the gesture, and Android refuses exactly that. */
     var a = soundElGet();
-    if (!a || typeof a.play !== 'function'){ soundBufferPlay(); return; }
-    if (a.readyState >= 2){ soundElementPlay(); return; }
-    /* nothing buffered yet: start the load, play as soon as it can, and never
-       hang the sound on the network */
-    var fired = false, timer = null;
-    var go = function(){
-      if (fired) return;
-      fired = true;
-      if (timer) clearTimeout(timer);
-      try {
-        a.removeEventListener('canplay', go);
-        a.removeEventListener('canplaythrough', go);
-        a.removeEventListener('loadeddata', go);
-      } catch (err) {}
+    if (!a || typeof a.play !== 'function'){
+      soundBufferPlay();
+    } else {
+      if (a.error){ try { a.load(); } catch (err) {} }
       soundElementPlay();
-    };
-    timer = setTimeout(go, 1200);
-    a.addEventListener('canplay', go);
-    a.addEventListener('canplaythrough', go);
-    a.addEventListener('loadeddata', go);
-    try { a.load(); } catch (err) {}
+    }
+    /* warm the decoded copy in the same gesture, so the WebAudio route can carry
+       the sound if the element is refused */
+    var ctx = soundCtxGet();
+    if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function'){
+      try { ctx.resume(); } catch (err) {}
+    }
+    soundDecode();
   }
   /* unlock on the first tap or key anywhere: that is what makes the later
      play() legal on iOS, and it warms Android's decoder */
@@ -1672,7 +1701,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     st.shown = st.score;
     $('barFill').style.width = '100%';
     top();
-    playFinishSound();
+    try { playFinishSound(); } catch (err) {}
 
     var big = $('bigScore'), pctEl = $('pctScore'), resBar = $('resBar');
     later(function(){
@@ -1693,7 +1722,8 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     st.i = 0; st.score = 0; st.answers = new Array(TOTAL); st.done = 0;
     st.shown = 0; st.pulse = -1; st.shake = -1;
     showingResult = false;
-    finishSoundQuiet = false;
+    /* stop the tail of the last finish before the next run starts */
+    try { var a = soundElGet(); if (a) { a.pause(); a.currentTime = 0; } } catch (err) {}
     soundDone = false; soundBufDone = false;
     $('rcard').className = 'result-stack hide';
     $('qcard').className = 'card';
