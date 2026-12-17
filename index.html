@@ -260,6 +260,69 @@ h1.title-ar{direction:rtl;text-align:left;font-size:26px;line-height:1.45;letter
   box-shadow:0 0 10px rgba(var(--c1-rgb),.35);
   transition:width .55s cubic-bezier(.34,.9,.3,1)}
 
+/* ===== jump grid: the status row carries a button that opens 60 numbers ===== */
+.statusrow{align-items:center;gap:8px}
+.jumpbtn{
+  -webkit-appearance:none;appearance:none;font:inherit;font-size:11.5px;font-weight:800;line-height:1;
+  position:relative;display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;
+  padding:7px 10px;min-height:30px;border-radius:10px;cursor:pointer;touch-action:manipulation;
+  color:var(--a1-ink);background:rgba(var(--c1-rgb),.10);
+  border:1px solid rgba(var(--c1-rgb),.38);box-shadow:0 0 12px rgba(var(--c1-rgb),.10);
+  white-space:nowrap;letter-spacing:.01em;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+.jumpbtn .jg{display:grid;grid-template-columns:repeat(3,2.5px);grid-template-rows:repeat(3,2.5px);gap:1.5px;flex:0 0 auto}
+.jumpbtn .jg i{display:block;width:2.5px;height:2.5px;border-radius:.5px;background:currentColor;opacity:.92}
+.jumpbtn::after{content:"";position:absolute;left:-6px;right:-6px;top:-7px;bottom:-7px;border-radius:14px}
+.jumpbtn:active{background:rgba(var(--c1-rgb),.20);border-color:rgba(var(--c1-rgb),.62)}
+.jumpbtn[aria-expanded="true"]{background:rgba(var(--c1-rgb),.22);border-color:rgba(var(--c1-rgb),.70);
+  box-shadow:0 0 0 1px rgba(var(--c1-rgb),.30) inset,0 0 16px rgba(var(--c1-rgb),.22)}
+
+.qgridwrap{
+  margin:10px 0 0;padding:12px 12px 11px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(var(--panel-top-rgb),.96),rgba(var(--panel-rgb),.94));
+  border:1px solid rgba(var(--line-rgb),.18);
+  box-shadow:0 14px 32px rgba(var(--shadow-rgb),.22),0 1px 0 rgba(var(--wash-rgb),.05) inset;
+  animation:gridIn .26s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes gridIn{from{opacity:0;transform:translate3d(0,-6px,0)}to{opacity:1;transform:none}}
+.qgridhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px;direction:rtl}
+.qgridttl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t-faint);
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.qgridx{
+  -webkit-appearance:none;appearance:none;font:inherit;font-size:12px;font-weight:800;line-height:1;
+  width:26px;height:26px;border-radius:8px;cursor:pointer;touch-action:manipulation;
+  color:var(--t-mute);background:rgba(var(--wash-rgb),.06);border:1px solid rgba(var(--line-rgb),.20);
+}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.qnum{
+  -webkit-appearance:none;appearance:none;font:inherit;font-size:13.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";
+  display:flex;align-items:center;justify-content:center;min-height:40px;padding:0;
+  border-radius:11px;cursor:pointer;touch-action:manipulation;position:relative;
+  color:var(--t-body2);background:rgba(var(--wash-rgb),.05);
+  border:1px solid rgba(var(--line-rgb),.20);
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease;
+}
+.qnum:active{transform:scale(.95)}
+.qnum.ok{background:rgba(var(--c3-rgb),.18);border-color:rgba(var(--c3-rgb),.58);color:var(--on-ok);
+  box-shadow:0 0 14px rgba(var(--c3-rgb),.16)}
+.qnum.no{background:rgba(var(--bad-rgb),.15);border-color:rgba(var(--bad-rgb),.54);color:var(--on-bad);
+  box-shadow:0 0 14px rgba(var(--bad-rgb),.14)}
+.qnum.cur{box-shadow:0 0 0 2px rgba(var(--c1-rgb),.92),0 0 18px rgba(var(--c1-rgb),.45)}
+.qnum.cur.ok{box-shadow:0 0 0 2px rgba(var(--c1-rgb),.92),0 0 18px rgba(var(--c1-rgb),.45),0 0 14px rgba(var(--c3-rgb),.20)}
+.qnum.cur.no{box-shadow:0 0 0 2px rgba(var(--c1-rgb),.92),0 0 18px rgba(var(--c1-rgb),.45),0 0 14px rgba(var(--bad-rgb),.18)}
+.qgridleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 2px 0;
+  font-size:11px;font-weight:700;color:var(--t-mute);line-height:1.5;
+  font-family:"Geeza Pro","SF Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI","Tahoma",sans-serif}
+.qgridleg .k{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.qgridleg .sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.qgridleg .sw.ok{background:rgba(var(--c3-rgb),.55);border:1px solid rgba(var(--c3-rgb),.85)}
+.qgridleg .sw.no{background:rgba(var(--bad-rgb),.50);border:1px solid rgba(var(--bad-rgb),.85)}
+.qgridleg .sw.cur{background:transparent;border:2px solid rgba(var(--c1-rgb),.95)}
+@media (prefers-reduced-motion: reduce){.qgridwrap{animation:none}.qnum{transition:none}}
+
 /* ===== deeds counters: hasanat on the right, sayyiat on the left ===== */
 .deeds{display:flex;align-items:stretch;justify-content:space-between;gap:8px;margin:0;flex:0 0 auto}
 .deed{position:relative;display:flex;align-items:center;gap:7px;min-width:0;
@@ -816,6 +879,39 @@ pre.code{
 [data-theme="light"] .bar{background:rgba(152,96,58,.14)}
 [data-theme="light"] .prog{background:rgba(152,96,58,.14)}
 
+/* jump button + number grid: warm glass, green/red numbers readable on cream */
+[data-theme="light"] .jumpbtn{
+  background:linear-gradient(180deg,#fffdfb,#fff4e8);
+  color:#93380a;border:1px solid rgba(249,115,22,.42);
+  box-shadow:0 1px 0 #fff inset,0 4px 12px rgba(124,74,36,.10)}
+[data-theme="light"] .jumpbtn:active{background:#ffeedd;border-color:rgba(249,115,22,.70)}
+[data-theme="light"] .jumpbtn[aria-expanded="true"]{
+  background:linear-gradient(180deg,#fff6ec,#ffe8d2);border-color:rgba(249,115,22,.72);
+  box-shadow:0 0 0 1px rgba(249,115,22,.28) inset,0 6px 18px rgba(249,115,22,.22)}
+[data-theme="light"] .qgridwrap{
+  background:radial-gradient(130% 96% at 6% -14%,rgba(255,255,255,.98),rgba(255,255,255,0) 58%),
+    linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,249,241,.74) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 1px 0 rgba(255,255,255,.98) inset,0 -16px 36px rgba(249,115,22,.05) inset,
+    0 18px 38px rgba(124,74,36,.15),0 3px 10px rgba(124,74,36,.06)}
+[data-theme="light"] .qgridx{background:rgba(255,255,255,.80);border-color:rgba(176,112,62,.28);color:#6a5243}
+[data-theme="light"] .qnum{
+  background:rgba(255,255,255,.80);border:1px solid rgba(176,112,62,.26);color:#3a2718;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 6px rgba(124,74,36,.06)}
+[data-theme="light"] .qnum.ok{
+  background:linear-gradient(180deg,rgba(16,150,100,.24),rgba(16,150,100,.14));
+  border-color:rgba(6,92,59,.58);color:#06341f;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 6px 16px rgba(16,150,100,.16)}
+[data-theme="light"] .qnum.no{
+  background:linear-gradient(180deg,rgba(204,42,60,.20),rgba(204,42,60,.10));
+  border-color:rgba(168,15,42,.52);color:#5f0716;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 16px rgba(204,42,60,.14)}
+[data-theme="light"] .qnum.cur{box-shadow:0 0 0 2px #f97316,0 8px 20px rgba(249,115,22,.28)}
+[data-theme="light"] .qgridleg .sw.ok{background:rgba(16,150,100,.55);border-color:rgba(6,92,59,.85)}
+[data-theme="light"] .qgridleg .sw.no{background:rgba(204,42,60,.50);border-color:rgba(168,15,42,.85)}
+[data-theme="light"] .qgridleg .sw.cur{border-color:#f97316}
+
 /* answer options: light panes, so the green and red states stay legible */
 [data-theme="light"] .opt{
   background:rgba(255,255,255,.74);
@@ -1104,8 +1200,27 @@ pre.code{
 
   <section id="paneQ">
     <div class="statusbar">
-      <div class="statusrow"><span id="stLeft">Question 1 of 60</span><span class="score" id="stScore">Score 0</span></div>
+      <div class="statusrow">
+        <span id="stLeft">Question 1 of 60</span>
+        <button class="jumpbtn" id="jumpBtn" type="button" data-act="grid" aria-expanded="false" aria-controls="qgridWrap" aria-label="&#1575;&#1604;&#1575;&#1606;&#1578;&#1602;&#1575;&#1604; &#1573;&#1604;&#1609; &#1571;&#1610; &#1587;&#1572;&#1575;&#1604; &#1605;&#1606; &#1575;&#1604;&#1632;&#1632;" lang="ar">
+          <span class="jg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>&#1603;&#1604; &#1575;&#1604;&#1571;&#1587;&#1574;&#1604;&#1577;</span>
+        </button>
+        <span class="score" id="stScore">Score 0</span>
+      </div>
       <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="qgridwrap hide" id="qgridWrap">
+      <div class="qgridhead">
+        <span class="qgridttl" lang="ar" dir="rtl">&#1575;&#1606;&#1578;&#1602;&#1604; &#1604;&#1571;&#1610; &#1587;&#1572;&#1575;&#1604;</span>
+        <button class="qgridx" type="button" data-act="grid" aria-label="&#1573;&#1594;&#1604;&#1575;&#1602;" lang="ar">&times;</button>
+      </div>
+      <div class="qgrid" id="qgrid" role="group" aria-label="&#1571;&#1585;&#1602;&#1575;&#1605; &#1575;&#1604;&#1571;&#1587;&#1574;&#1604;&#1577;"></div>
+      <div class="qgridleg" lang="ar" dir="rtl">
+        <span class="k"><i class="sw ok"></i>&#1589;&#1581;</span>
+        <span class="k"><i class="sw no"></i>&#1594;&#1604;&#1591;</span>
+        <span class="k"><i class="sw cur"></i>&#1587;&#1572;&#1575;&#1604;&#1603; &#1575;&#1604;&#1581;&#1575;&#1604;&#1610;</span>
+      </div>
     </div>
     <div class="card" id="qcard"></div>
     <div class="result-stack hide" id="rcard"></div>
@@ -1146,6 +1261,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
   ];
 
   var st = { i:0, score:0, answers:new Array(TOTAL), done:0, pulse:-1, shake:-1, shown:0 };
+  var gridOpen = false, showingResult = false;
   var reduce = false, gen = 0, scoreTimer = null, timerIds = [];
   try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { reduce = false; }
 
@@ -1203,6 +1319,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     if (left) left.innerHTML = 'Question ' + (st.i+1) + ' of ' + TOTAL;
     animateScore();
     paintDeeds();
+    paintGrid();
     if (bar) bar.style.width = Math.round(st.done / TOTAL * 100) + '%';
   }
 
@@ -1304,6 +1421,58 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     renderQ(-1); top();
   }
 
+  /* ---- jump grid: 60 numbers, tap one to land on it ---- */
+  function buildGrid(){
+    var g = $('qgrid');
+    if (!g) return;
+    var h = [], k;
+    for (k=0;k<TOTAL;k++){
+      h.push('<button type="button" class="qnum" data-jump="' + (k+1) + '" aria-label="\u0627\u0644\u0633\u0624\u0627\u0644 ' + (k+1) + '">' + (k+1) + '</button>');
+    }
+    g.innerHTML = h.join('');
+    paintGrid();
+  }
+
+  function paintGrid(){
+    var g = $('qgrid');
+    if (!g) return;
+    var b = g.getElementsByTagName('button'), k, cls, a, isCur;
+    for (k=0;k<b.length;k++){
+      a = st.answers[k];
+      isCur = (k === st.i && !showingResult);
+      cls = 'qnum';
+      if (a !== undefined) cls += (a === Q[k].correct) ? ' ok' : ' no';
+      if (isCur) cls += ' cur';
+      if (b[k].className !== cls) b[k].className = cls;
+      if (isCur) b[k].setAttribute('aria-current', 'true');
+      else if (b[k].getAttribute('aria-current')) b[k].removeAttribute('aria-current');
+    }
+  }
+
+  function setGrid(open){
+    gridOpen = !!open;
+    var w = $('qgridWrap'), btn = $('jumpBtn');
+    if (w) w.className = gridOpen ? 'qgridwrap' : 'qgridwrap hide';
+    if (btn) btn.setAttribute('aria-expanded', gridOpen ? 'true' : 'false');
+    if (gridOpen){ paintGrid(); top(); }
+  }
+
+  function jumpTo(n){
+    if (!(n >= 0) || n >= TOTAL) return;
+    setGrid(false);
+    if (showingResult){
+      showingResult = false;
+      $('rcard').innerHTML = '';
+      $('rcard').className = 'result-stack hide';
+      $('qcard').className = 'card';
+    }
+    var dir = (n > st.i) ? 1 : (n < st.i ? -1 : 0);
+    st.i = n;
+    st.pulse = -1; st.shake = -1;
+    renderQ(dir);
+    top();
+  }
+
   function buildBurst(){
     if (reduce) return '';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1354,6 +1523,8 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     rc.innerHTML = h.join('');
     qc.className = 'card hide';
     rc.className = 'result-stack';
+    showingResult = true;
+    paintGrid();
     $('stLeft').innerHTML = 'Finished';
     $('stScore').innerHTML = 'Score ' + st.score + ' / ' + TOTAL;
     st.shown = st.score;
@@ -1378,6 +1549,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     clearTimers();
     st.i = 0; st.score = 0; st.answers = new Array(TOTAL); st.done = 0;
     st.shown = 0; st.pulse = -1; st.shake = -1;
+    showingResult = false;
     $('rcard').className = 'result-stack hide';
     $('qcard').className = 'card';
     renderQ(1);
@@ -1430,6 +1602,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
     if (a === 'next') next();
     else if (a === 'prev') previous();
     else if (a === 'again') reset();
+    else if (a === 'grid') setGrid(!gridOpen);
   }
 
   document.addEventListener('click', function(e){
@@ -1440,6 +1613,8 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
       if (o !== null && o !== ''){ pick(parseInt(o,10)); return; }
       var a = t.getAttribute('data-act');
       if (a){ doAct(a); return; }
+      var j = t.getAttribute('data-jump');
+      if (j !== null && j !== ''){ jumpTo(parseInt(j,10) - 1); return; }
       var p = t.getAttribute('data-p');
       if (p !== null && p !== ''){ toggleP(parseInt(p,10)); return; }
       var tb = t.getAttribute('data-tab');
@@ -1450,6 +1625,7 @@ var DATA = {"questions":[{"n":1,"en":"The physical parts of a computer that you 
 
   renderQ(1);
   renderP();
+  buildGrid();
 })();
 </script>
 <script>
